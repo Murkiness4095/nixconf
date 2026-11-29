@@ -17,7 +17,7 @@
   ...
 }:
 let
-  version = "2.4.3";
+  version = "2.4.7";
 
   releaseUrl =
     artifact: "https://github.com/Predidit/Kazumi/releases/download/${version}/${artifact}";
@@ -27,15 +27,15 @@ let
   sources = {
     x86_64-linux = {
       artifact = "Kazumi_linux_${version}_amd64.deb";
-      hash = "sha256-3BdzSM4MLr3oRW86aa6zB8jyn3qACQagZQTPeQqqxIk=";
+      hash = "sha256-3aB+RbSWWQo3MyRIHAtkGXixqwfhYeJANjp5uY8IykY=";
     };
     aarch64-linux = {
       artifact = "Kazumi_linux_${version}_arm64.deb";
-      hash = "sha256-16ooC2sf91F7HpCHkqk56sRaDmTC3rM40HqbrQ/Ntm8=";
+      hash = "sha256-CezYpCmSLvt4+uCIm28KDMl1zVeG9RBGtcjdu8Fc1fM=";
     };
     aarch64-darwin = {
       artifact = "Kazumi_macos_${version}.dmg";
-      hash = "sha256-iq0BouI/mw/qtIE0PkQjiQjH+Hu6yI383PWTnDADi7o=";
+      hash = "sha256-s2OVnC9BSQMG95CdgtXMFMx+iXrFYsCVb/1ZQkbImvE=";
     };
   };
 
@@ -91,6 +91,7 @@ let
         webkitgtk_4_1
         libayatana-appindicator
         alsa-lib
+        libpulseaudio
         zlib
         libva
         libvdpau
