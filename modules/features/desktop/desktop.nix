@@ -31,6 +31,11 @@
         package = selfpkgs.niri;
       };
 
+      # GNOME 的 FileChooser 后端会委托给 Nautilus，而 Nautilus 51 在 niri
+      # 下处理 XWayland 客户端（如 Electron 版 Codex）的父窗口时会段错误，
+      # 导致文件选择器打不开。强制改用 GTK 后端，绕开 Nautilus。
+      xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
+
       programs.umbriel = {
         enable = true;
         package = selfpkgs.umbriel;

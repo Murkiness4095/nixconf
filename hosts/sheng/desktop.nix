@@ -29,6 +29,8 @@
         enable = true;
         package = selfpkgs.niri;
       };
+      xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
+
       programs.denial.enable = true;
       virtualisation.droidloom = {
         enable = true;
