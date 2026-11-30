@@ -13,6 +13,7 @@
       environment.systemPackages =
         with pkgs;
         [
+          antigravity-hub
           chatgpt
           opencode
           inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system}.oh-my-pi
