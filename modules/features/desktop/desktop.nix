@@ -41,12 +41,12 @@
         package = selfpkgs.umbriel;
       };
 
-      programs.denial.enable = true;
-      virtualisation.droidloom = {
-        enable = true;
-        gapps = true;
-        user = "fall_dust";
-      };
+      # programs.denial.enable = true;
+      # virtualisation.droidloom = {
+      #   enable = true;
+      #   gapps = true;
+      #   user = "fall_dust";
+      # };
 
       programs.noctalia = {
         enable = true;
