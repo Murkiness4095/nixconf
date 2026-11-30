@@ -27,7 +27,6 @@
         selfpkgs.librewolf
 
         # chat
-        deltachat-desktop
         selfpkgs.aerion
 
         # nixpak-apps
@@ -126,7 +125,7 @@
         ntfsprogs-plus
 
         bazaar # flatpak的图形化管理工具
-        # gearlever # AppImages 管理工具
+        gearlever # AppImages 管理工具
         warehouse
 
         nwg-look # 设置gtk主题
