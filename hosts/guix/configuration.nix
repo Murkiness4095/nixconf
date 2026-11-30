@@ -13,7 +13,7 @@
   flake.nixosModules.node-guix =
     { pkgs, ... }:
     let
-      nixpakApps = inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system};
+      nixpakApps = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
       imports = [

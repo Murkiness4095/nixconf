@@ -3,12 +3,14 @@
   flake.nixosModules.desktop-sheng =
     { pkgs, ... }:
     let
-      nixpakApps = inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system};
+      nixpakApps = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
       imports = [
-        inputs.steam-aarch64.nixosModules.default
+        inputs.Murkiness4095.nixosModules.denial
+        inputs.Murkiness4095.nixosModules.droidloom
+        inputs.Murkiness4095.nixosModules.steam-aarch64
 
         self.nixosModules.greeter
         self.nixosModules.thunar
@@ -26,6 +28,12 @@
       programs.niri = {
         enable = true;
         package = selfpkgs.niri;
+      };
+      programs.denial.enable = true;
+      virtualisation.droidloom = {
+        enable = true;
+        gapps = true;
+        user = "fall_dust";
       };
 
       programs.noctalia = {

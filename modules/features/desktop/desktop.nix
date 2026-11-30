@@ -1,4 +1,4 @@
-{ self, ... }:
+{ inputs, self, ... }:
 {
   flake.nixosModules.desktop =
     { pkgs, ... }:
@@ -7,6 +7,9 @@
     in
     {
       imports = [
+        inputs.Murkiness4095.nixosModules.denial
+        inputs.Murkiness4095.nixosModules.droidloom
+
         self.nixosModules.greeter
         self.nixosModules.thunar
 
@@ -31,6 +34,13 @@
       programs.umbriel = {
         enable = true;
         package = selfpkgs.umbriel;
+      };
+
+      programs.denial.enable = true;
+      virtualisation.droidloom = {
+        enable = true;
+        gapps = true;
+        user = "fall_dust";
       };
 
       programs.noctalia = {

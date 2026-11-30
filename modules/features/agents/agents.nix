@@ -15,7 +15,7 @@
         [
           chatgpt
           opencode
-          inputs.omp-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system}.oh-my-pi
           selfpkgs.tern
           bun
         ]

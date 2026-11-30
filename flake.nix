@@ -5,12 +5,14 @@
       "https://nix-community.cachix.org"
       "https://cache.xinux.uz"
       "https://ccicnce113424.cachix.org"
+      "https://nix-packages.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
       "ccicnce113424.cachix.org-1:OWV4fSkx7o7TinVCSD98zPG8udShCIjhyaAdOIRNetw="
+      "nix-packages.cachix.org-1:Mx8MBa+WI8CVVfbGr2MArBvR6ZYkiuoRjmuwMR5nkAk="
     ];
   };
 
@@ -21,12 +23,12 @@
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
 
     ccicnce113424.url = "github:ccicnce113424/nix-packages";
+    Murkiness4095.url = "github:Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";
     impermanence.url = "github:nix-community/impermanence";
     preservation.url = "github:nix-community/preservation";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-gaming.url = "github:fufexan/nix-gaming";
-    omp-nix.url = "github:yuxqiu/omp-nix";
     sops-nix.url = "github:Mic92/sops-nix";
     wrapper-modules.url = "github:nix-community/nix-wrapper-modules";
 
@@ -37,14 +39,6 @@
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
-    };
-    nixpak-apps = {
-      url = "github:Murkiness4095/nixpak-apps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    steam-aarch64 = {
-      url = "github:kossLAN/steam-aarch64-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
