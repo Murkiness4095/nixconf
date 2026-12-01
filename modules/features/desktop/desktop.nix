@@ -11,7 +11,7 @@
         inputs.Murkiness4095.nixosModules.droidloom
 
         self.nixosModules.greeter
-        self.nixosModules.thunar
+        self.nixosModules.file-manager
 
         self.nixosModules.fcitx5
         # self.nixosModules.ibus

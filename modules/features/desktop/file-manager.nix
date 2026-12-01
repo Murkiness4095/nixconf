@@ -1,8 +1,15 @@
+{ inputs, ... }:
 {
-  flake.nixosModules.thunar = # File Manager
+  # File Manager
+  flake.nixosModules.file-manager =
     { pkgs, ... }:
-
     {
+      imports = [
+        inputs.luciole.nixosModules.default
+      ];
+
+      programs.luciole.enable = true;
+
       # 文件管理器
       programs.thunar = {
         enable = true;

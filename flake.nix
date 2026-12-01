@@ -3,6 +3,7 @@
     extra-substituters = [
       "https://cache.nixos.org"
       "https://nix-community.cachix.org"
+      "https://noctalia.cachix.org"
       "https://cache.xinux.uz"
       "https://ccicnce113424.cachix.org"
       "https://nix-packages.cachix.org"
@@ -10,6 +11,7 @@
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
       "ccicnce113424.cachix.org-1:OWV4fSkx7o7TinVCSD98zPG8udShCIjhyaAdOIRNetw="
       "nix-packages.cachix.org-1:Mx8MBa+WI8CVVfbGr2MArBvR6ZYkiuoRjmuwMR5nkAk="
@@ -22,6 +24,7 @@
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
 
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     ccicnce113424.url = "github:ccicnce113424/nix-packages";
     Murkiness4095.url = "github:Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";

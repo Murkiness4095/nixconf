@@ -13,7 +13,7 @@
         inputs.Murkiness4095.nixosModules.steam-aarch64
 
         self.nixosModules.greeter
-        self.nixosModules.thunar
+        self.nixosModules.file-manager
         self.nixosModules.fcitx5
         self.nixosModules.hjem
         self.nixosModules.gtk
