@@ -7,6 +7,7 @@
       ...
     }:
     let
+      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
@@ -16,12 +17,12 @@
           antigravity-hub
           chatgpt
           opencode
-          inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system}.oh-my-pi
+          mypkgs.oh-my-pi
           selfpkgs.tern
           bun
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
-          selfpkgs.omp-gui
+          mypkgs.omp-gui
         ];
     };
 }
