@@ -14,11 +14,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796038497,
-        "narHash": "sha256-G/t7ndJzoiklSnzcA002ci9foJP9JTGNlxHfr2k34KU=",
+        "lastModified": 1796194948,
+        "narHash": "sha256-hdzIssoY9ROZAWMRc1l9tJP1hmFLPn7J4pRTZkg4Lcs=",
         "owner": "Murkiness4095",
         "repo": "nix-packages",
-        "rev": "1c601db9ce19db38774cfeebf330e535d5646872",
+        "rev": "3493a52aceb6364476386f14555c6de7890f4382",
         "type": "github"
       },
       "original": {
@@ -53,16 +53,16 @@
     "denial-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1795900685,
-        "narHash": "sha256-VjT1lE61cu176WBjeyCqn7LWnz3ViVaANcgZoqenDVk=",
+        "lastModified": 1796000839,
+        "narHash": "sha256-Fq1bWSwPuziMO+0Q5PbRihayFauQOSHYNVqW2woU6Kk=",
         "owner": "denialwm",
         "repo": "denial",
-        "rev": "10b306cf6445e7acaefb11787356a3761db78fae",
+        "rev": "8dc0d842be6bdd3626ddc197598d8da59bab26c8",
         "type": "github"
       },
       "original": {
         "owner": "denialwm",
-        "ref": "v0.6.11",
+        "ref": "v0.6.12",
         "repo": "denial",
         "type": "github"
       }
