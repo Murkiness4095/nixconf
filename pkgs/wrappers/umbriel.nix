@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.wrappers.umbriel =
     {
@@ -7,6 +8,8 @@
       ...
     }:
     let
+      umbriel = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
       niriBorderShader =
         name: color:
         pkgs.writeText "umbriel-niri-${name}-border.glsl" ''
@@ -26,7 +29,7 @@
         wlib.modules.constructFiles
       ];
 
-      config.package = pkgs.umbriel;
+      config.package = umbriel;
 
       config.constructFiles."appearance.toml" = {
         relPath = "umbriel/appearance.toml";
@@ -511,7 +514,7 @@
         ''mkdir -p "$HOME/.config/umbriel"''
         ''cp -f ${config.constructFiles."rules.toml".path} "$HOME/.config/umbriel/rules.toml"''
       ];
-      config.passthru.providedSessions = pkgs.umbriel.passthru.providedSessions;
+      config.passthru.providedSessions = umbriel.passthru.providedSessions;
     };
 
   perSystem = { pkgs, ... }: {
