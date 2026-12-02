@@ -3,10 +3,26 @@
     {
       config,
       wlib,
-      lib,
       pkgs,
       ...
     }:
+    let
+      niriBorderShader = pkgs.writeText "umbriel-niri-border.glsl" ''
+        vec4 border(vec2 uv) {
+          // CSS 45 degrees, measured across the entire window border in logical pixels.
+          vec2 direction = vec2(1.0, -1.0);
+          float position = dot((uv - 0.5) * umbriel_size, direction);
+          float t = clamp(0.5 + position / (umbriel_size.x + umbriel_size.y), 0.0, 1.0);
+          vec3 blue = vec3(137.0, 221.0, 255.0) / 255.0;
+          vec3 gold = vec3(255.0, 203.0, 107.0) / 255.0;
+          // Use the middle of the top edge to remove window opacity from the ring
+          // while retaining its corner and edge coverage.
+          float ringOpacity = umbriel_sample(vec2(0.5, umbriel_border_hole.y * 0.5)).a;
+          float alpha = clamp(umbriel_sample(uv).a / max(ringOpacity, 0.001), 0.0, 1.0);
+          return vec4(mix(blue, gold, t) * alpha, alpha);
+        }
+      '';
+    in
     {
       imports = [
         wlib.modules.default
@@ -22,9 +38,23 @@
           # Appearance
           # Blur uses a smaller radius than the built-in default.
           # https://docs.noctalia.dev/umbriel/appearance/
-          # [appearance.blur]
-          # radius = 3
+          [appearance]
+          prefer_no_csd = true
+          border_width = 6
+          outer_border_width = 0
 
+          [colors.border]
+          focused = "#89DDFF"
+          unfocused = "#505050"
+
+          [effects]
+          border = "niri-gradient"
+
+          [effects.preset.niri-gradient]
+          kind = "border"
+          shader = "${niriBorderShader}"
+          animated = false
+          padding = 0
 
           [appearance.blur]
           enabled = true
@@ -259,10 +289,12 @@
         content = ''
           # ==============================================================================
           # Overview
-          # Built-in overview and animation values are used. The top-left hot corner opens
-          # the overview after a short delay.
           # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
           # Animation: https://docs.noctalia.dev/umbriel/animation/
+          [overview]
+          shortcuts = false
+
+          # The top-left hot corner opens the overview after a short delay.
           [hot_corners.top_left]
           enabled = true
           delay_ms = 500
