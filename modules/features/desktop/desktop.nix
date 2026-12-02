@@ -41,6 +41,12 @@
         package = selfpkgs.umbriel;
       };
 
+      # The session launcher starts this unit, whose upstream command bypasses the wrapper.
+      systemd.user.services.umbriel.serviceConfig.ExecStart = [
+        ""
+        "${selfpkgs.umbriel}/bin/umbriel"
+      ];
+
       # programs.denial.enable = true;
       # virtualisation.droidloom = {
       #   enable = true;

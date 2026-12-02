@@ -119,10 +119,10 @@
 
           # Applications and session
           "Mod+Slash" = "cheatsheet-toggle"
-          # "Mod+Return" = { action = "spawn:kitty", repeat = false }
-          "Mod+T" = { action = "spawn:kitty", repeat = false }
-          # "Mod" = "spawn:noctalia msg panel-toggle launcher"
-          "Mod+D" = { action = "spawn:fuzzel", repeat = false }
+          # "Mod+Return" = { action = "spawn kitty", repeat = false }
+          "Mod+T" = { action = "spawn kitty", repeat = false }
+          # "Mod" = "spawn noctalia msg panel-toggle launcher"
+          "Mod+D" = { action = "spawn fuzzel", repeat = false }
           "Mod+Q" = { action = "window-close", repeat = false }
           "Mod+Escape" = "session-quit"
           "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -161,24 +161,24 @@
           "Mod+O" = { action = "overview-toggle", repeat = false }
 
           # Workspaces
-          "Mod+1" = "workspace-switch:1"
-          "Mod+2" = "workspace-switch:2"
-          "Mod+3" = "workspace-switch:3"
-          "Mod+4" = "workspace-switch:4"
-          "Mod+5" = "workspace-switch:5"
-          "Mod+6" = "workspace-switch:6"
-          "Mod+7" = "workspace-switch:7"
-          "Mod+8" = "workspace-switch:8"
-          "Mod+9" = "workspace-switch:9"
-          "Mod+Shift+1" = "window-move-to-workspace:1"
-          "Mod+Shift+2" = "window-move-to-workspace:2"
-          "Mod+Shift+3" = "window-move-to-workspace:3"
-          "Mod+Shift+4" = "window-move-to-workspace:4"
-          "Mod+Shift+5" = "window-move-to-workspace:5"
-          "Mod+Shift+6" = "window-move-to-workspace:6"
-          "Mod+Shift+7" = "window-move-to-workspace:7"
-          "Mod+Shift+8" = "window-move-to-workspace:8"
-          "Mod+Shift+9" = "window-move-to-workspace:9"
+          "Mod+1" = "workspace-switch 1"
+          "Mod+2" = "workspace-switch 2"
+          "Mod+3" = "workspace-switch 3"
+          "Mod+4" = "workspace-switch 4"
+          "Mod+5" = "workspace-switch 5"
+          "Mod+6" = "workspace-switch 6"
+          "Mod+7" = "workspace-switch 7"
+          "Mod+8" = "workspace-switch 8"
+          "Mod+9" = "workspace-switch 9"
+          "Mod+Shift+1" = "window-move-to-workspace 1"
+          "Mod+Shift+2" = "window-move-to-workspace 2"
+          "Mod+Shift+3" = "window-move-to-workspace 3"
+          "Mod+Shift+4" = "window-move-to-workspace 4"
+          "Mod+Shift+5" = "window-move-to-workspace 5"
+          "Mod+Shift+6" = "window-move-to-workspace 6"
+          "Mod+Shift+7" = "window-move-to-workspace 7"
+          "Mod+Shift+8" = "window-move-to-workspace 8"
+          "Mod+Shift+9" = "window-move-to-workspace 9"
 
           # Scratchpad
           "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -188,13 +188,13 @@
 
           # screenshot
           # 区域截图
-          "Print" = "spawn:noctalia msg screenshot-region"
+          "Print" = "spawn noctalia msg screenshot-region"
 
           # 当前显示器截图
-          "Ctrl+Print" = "spawn:noctalia msg screenshot-fullscreen"
+          "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 
           # 截图并进入 Noctalia 标注器
-          "Super+Print" = "spawn:noctalia msg screenshot-annotate"
+          "Super+Print" = "spawn noctalia msg screenshot-annotate"
         '';
       };
 
