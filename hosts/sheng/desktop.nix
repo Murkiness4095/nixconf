@@ -36,6 +36,12 @@
         package = selfpkgs.umbriel;
       };
 
+      environment.etc."umbriel/host.toml".text = ''
+        # Sheng 内屏使用原生分辨率和 120 Hz。
+        [output.DSI-1]
+        mode = "3048x2032@120"
+      '';
+
       # The session launcher starts this unit, whose upstream command bypasses the wrapper.
       systemd.user.services.umbriel.serviceConfig.ExecStart = [
         ""

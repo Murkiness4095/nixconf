@@ -102,7 +102,7 @@
           ]
 
           [include.optional]
-          files = []
+          files = ["/etc/umbriel/host.toml"]
         '';
       };
 
