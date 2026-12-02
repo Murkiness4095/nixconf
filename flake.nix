@@ -27,6 +27,7 @@
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     ccicnce113424.url = "github:ccicnce113424/nix-packages";
     Murkiness4095.url = "github:Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";

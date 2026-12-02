@@ -9,6 +9,7 @@
       imports = [
         inputs.Murkiness4095.nixosModules.denial
         inputs.Murkiness4095.nixosModules.droidloom
+        inputs.umbriel.nixosModules.default
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
