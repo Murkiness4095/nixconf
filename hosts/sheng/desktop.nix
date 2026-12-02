@@ -46,6 +46,7 @@
         # Sheng 内屏使用原生分辨率和 120 Hz。
         [output.DSI-1]
         mode = "3048x2032@120"
+        scale = 2.25
       '';
 
       # The session launcher starts this unit, whose upstream command bypasses the wrapper.
