@@ -7,21 +7,18 @@
       ...
     }:
     let
-      niriBorderShader = pkgs.writeText "umbriel-niri-border.glsl" ''
-        vec4 border(vec2 uv) {
-          // CSS 45 degrees, measured across the entire window border in logical pixels.
-          vec2 direction = vec2(1.0, -1.0);
-          float position = dot((uv - 0.5) * umbriel_size, direction);
-          float t = clamp(0.5 + position / (umbriel_size.x + umbriel_size.y), 0.0, 1.0);
-          vec3 blue = vec3(137.0, 221.0, 255.0) / 255.0;
-          vec3 gold = vec3(255.0, 203.0, 107.0) / 255.0;
-          // Use the middle of the top edge to remove window opacity from the ring
-          // while retaining its corner and edge coverage.
-          float ringOpacity = umbriel_sample(vec2(0.5, umbriel_border_hole.y * 0.5)).a;
-          float alpha = clamp(umbriel_sample(uv).a / max(ringOpacity, 0.001), 0.0, 1.0);
-          return vec4(mix(blue, gold, t) * alpha, alpha);
-        }
-      '';
+      niriBorderShader =
+        name: color:
+        pkgs.writeText "umbriel-niri-${name}-border.glsl" ''
+          vec4 border(vec2 uv) {
+            ${color}
+            // Use the middle of the top edge to remove window opacity from the ring
+            // while retaining its corner and edge coverage.
+            float ringOpacity = umbriel_sample(vec2(0.5, umbriel_border_hole.y * 0.5)).a;
+            float alpha = clamp(umbriel_sample(uv).a / max(ringOpacity, 0.001), 0.0, 1.0);
+            return vec4(color * alpha, alpha);
+          }
+        '';
     in
     {
       imports = [
@@ -49,12 +46,37 @@
 
           [effects]
           border = "niri-gradient"
+          border_unfocused = true
 
           [effects.preset.niri-gradient]
           kind = "border"
-          shader = "${niriBorderShader}"
+          shader = "${niriBorderShader "focused" ''
+            // CSS 45 degrees across the entire window border in logical pixels.
+            float position = dot((uv - 0.5) * umbriel_size, vec2(1.0, -1.0));
+            float t = clamp(0.5 + position / (umbriel_size.x + umbriel_size.y), 0.0, 1.0);
+            vec3 blue = vec3(137.0, 221.0, 255.0) / 255.0;
+            vec3 gold = vec3(255.0, 203.0, 107.0) / 255.0;
+            vec3 color = mix(blue, gold, t);
+          ''}"
           animated = false
           padding = 0
+
+          [effects.preset.niri-unfocused]
+          kind = "border"
+          shader = "${niriBorderShader "unfocused" ''
+            vec3 color = vec3(80.0 / 255.0);
+          ''}"
+          animated = false
+          padding = 0
+
+          [appearance.shadow]
+          enabled = true
+          softness = 20
+          offset_x = -4
+          offset_y = -4
+
+          [colors]
+          shadow = "#000000B3"
 
           [appearance.blur]
           enabled = true
@@ -130,6 +152,13 @@
           [input.keyboard]
           numlock_toggle = true
 
+          [input.touchpad]
+          tap = true
+          natural_scroll = true
+
+          [input.cursor]
+          theme = "Adwaita"
+
           # Focus can follow the pointer across tiled, floating, and pinned windows.
           # [input.focus]
           # follows_mouse = true
@@ -148,14 +177,24 @@
           [keybinds]
 
           # Applications and session
-          "Mod+Slash" = "cheatsheet-toggle"
+          "Mod+Shift+Slash" = "cheatsheet-toggle"
           # "Mod+Return" = { action = "spawn kitty", repeat = false }
           "Mod+T" = { action = "spawn kitty", repeat = false }
           # "Mod" = "spawn noctalia msg panel-toggle launcher"
           "Mod+D" = { action = "spawn fuzzel", repeat = false }
           "Mod+Q" = { action = "window-close", repeat = false }
-          "Mod+Escape" = "session-quit"
-          "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+          "Mod+Shift+E" = { action = "session-quit", repeat = false }
+          "Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+          "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+          "Mod+Shift+P" = { action = "dpms-off", repeat = false }
+          "Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+          "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
+          "XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+          "XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
+          "XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+          "XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +10%", allow_when_locked = true }
+          "XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 10%-", allow_when_locked = true }
 
           # Focus and movement
           "Mod+Left" = "window-focus-left"
@@ -167,30 +206,82 @@
           "Mod+K" = "window-focus-up"
           "Mod+L" = "window-focus-right"
           "Mod+F1" = "window-focus-next"
-          "Mod+Shift+Left" = "column-move-left"
-          "Mod+Shift+Down" = "window-move-down"
-          "Mod+Shift+Up" = "window-move-up"
-          "Mod+Shift+Right" = "column-move-right"
+          "Mod+Home" = "column-focus-first"
+          "Mod+End" = "column-focus-last"
+          "Mod+Ctrl+Home" = "column-move-to-first"
+          "Mod+Ctrl+End" = "column-move-to-last"
+          "Mod+Ctrl+Left" = "column-move-left"
+          "Mod+Ctrl+H" = "column-move-left"
+          "Mod+Shift+Left" = "output-focus-left"
+          "Mod+Shift+H" = "output-focus-left"
+          "Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
+          "Mod+Ctrl+Shift+H" = "column-move-to-output-left"
+          "Mod+Ctrl+Down" = "window-move-down"
+          "Mod+Ctrl+J" = "window-move-down"
+          "Mod+Shift+Down" = "output-focus-down"
+          "Mod+Shift+J" = "output-focus-down"
+          "Mod+Ctrl+Shift+Down" = "column-move-to-output-down"
+          "Mod+Ctrl+Shift+J" = "column-move-to-output-down"
+          "Mod+Ctrl+Up" = "window-move-up"
+          "Mod+Ctrl+K" = "window-move-up"
+          "Mod+Shift+Up" = "output-focus-up"
+          "Mod+Shift+K" = "output-focus-up"
+          "Mod+Ctrl+Shift+Up" = "column-move-to-output-up"
+          "Mod+Ctrl+Shift+K" = "column-move-to-output-up"
+          "Mod+Ctrl+Right" = "column-move-right"
+          "Mod+Ctrl+L" = "column-move-right"
+          "Mod+Shift+Right" = "output-focus-right"
+          "Mod+Shift+L" = "output-focus-right"
+          "Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
+          "Mod+Ctrl+Shift+L" = "column-move-to-output-right"
 
           # Window state and layout
           # "Mod+T" = { action = "window-toggle-floating", repeat = false }
           "Mod+V" = { action = "window-toggle-floating", repeat = false }
-          "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+          "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
           "Mod+P" = { action = "window-toggle-pinned", repeat = false }
           "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-          # "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-          # "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
-          "Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+          "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
           "Mod+F" = { action = "window-toggle-maximize", repeat = false }
           "Mod+R" = "window-cycle-primary-extent"
-          "Mod+Shift+R" = "window-cycle-primary-extent-back"
-          "Mod+Comma" = "window-consume-left"
-          "Mod+Period" = "window-consume-right"
-          "Mod+WheelUp" = "window-focus-left"
-          "Mod+WheelDown" = "window-focus-right"
+          "Mod+Shift+R" = "window-cycle-secondary-extent"
+          "Mod+C" = "column-center"
+          "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+          "Mod+BracketLeft" = "window-consume-or-expel-left"
+          "Mod+BracketRight" = "window-consume-or-expel-right"
+          "Mod+Minus" = "window-modify-primary-extent -0.1"
+          "Mod+Equal" = "window-modify-primary-extent 0.1"
+          "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+          "Mod+Shift+Equal" = "window-modify-secondary-extent 0.1"
+          "Mod+Comma" = "window-consume-from-right"
+          "Mod+Period" = "window-consume-or-expel-right"
+          "Mod+Shift+WheelUp" = "window-focus-left"
+          "Mod+Shift+WheelDown" = "window-focus-right"
+          "Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+          "Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+          "Mod+WheelLeft" = "window-focus-left"
+          "Mod+WheelRight" = "window-focus-right"
+          "Mod+Ctrl+WheelLeft" = "column-move-left"
+          "Mod+Ctrl+WheelRight" = "column-move-right"
           "Mod+O" = { action = "overview-toggle", repeat = false }
 
           # Workspaces
+          "Mod+Page_Down" = "workspace-next"
+          "Mod+Page_Up" = "workspace-previous"
+          "Mod+U" = "workspace-next"
+          "Mod+I" = "workspace-previous"
+          "Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+          "Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+          "Mod+Ctrl+U" = "column-move-to-workspace-next"
+          "Mod+Ctrl+I" = "column-move-to-workspace-previous"
+          "Mod+Shift+Page_Down" = "workspace-move-down"
+          "Mod+Shift+Page_Up" = "workspace-move-up"
+          "Mod+Shift+U" = "workspace-move-down"
+          "Mod+Shift+I" = "workspace-move-up"
+          "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+          "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+          "Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+          "Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
           "Mod+1" = "workspace-switch 1"
           "Mod+2" = "workspace-switch 2"
           "Mod+3" = "workspace-switch 3"
@@ -200,15 +291,15 @@
           "Mod+7" = "workspace-switch 7"
           "Mod+8" = "workspace-switch 8"
           "Mod+9" = "workspace-switch 9"
-          "Mod+Shift+1" = "window-move-to-workspace 1"
-          "Mod+Shift+2" = "window-move-to-workspace 2"
-          "Mod+Shift+3" = "window-move-to-workspace 3"
-          "Mod+Shift+4" = "window-move-to-workspace 4"
-          "Mod+Shift+5" = "window-move-to-workspace 5"
-          "Mod+Shift+6" = "window-move-to-workspace 6"
-          "Mod+Shift+7" = "window-move-to-workspace 7"
-          "Mod+Shift+8" = "window-move-to-workspace 8"
-          "Mod+Shift+9" = "window-move-to-workspace 9"
+          "Mod+Ctrl+1" = "column-move-to-workspace 1"
+          "Mod+Ctrl+2" = "column-move-to-workspace 2"
+          "Mod+Ctrl+3" = "column-move-to-workspace 3"
+          "Mod+Ctrl+4" = "column-move-to-workspace 4"
+          "Mod+Ctrl+5" = "column-move-to-workspace 5"
+          "Mod+Ctrl+6" = "column-move-to-workspace 6"
+          "Mod+Ctrl+7" = "column-move-to-workspace 7"
+          "Mod+Ctrl+8" = "column-move-to-workspace 8"
+          "Mod+Ctrl+9" = "column-move-to-workspace 9"
 
           # Scratchpad
           "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -238,9 +329,12 @@
           # their most recently focused row when focus leaves and later returns.
           # https://docs.noctalia.dev/umbriel/layout/
           [layout]
-          extent_presets = [0.333, 0.5, 0.667]
+          gap = 16
+          extent_presets = [0.33333, 0.5, 0.66667]
 
           [layout.scrolling]
+          center_focused = "never"
+          center_underfull_strip = false
           default_extent_fraction = 0.5
         '';
       };
@@ -294,6 +388,10 @@
           [overview]
           shortcuts = false
 
+          [animation]
+          # Umbriel's 250 ms default slowed by Niri's factor of 1.15.
+          duration_ms = 288
+
           # The top-left hot corner opens the overview after a short delay.
           [hot_corners.top_left]
           enabled = true
@@ -310,12 +408,6 @@
           # Rules combine in order, with later values overriding earlier ones.
           # https://docs.noctalia.dev/umbriel/window-rules/
 
-          # Blur windows using the non-optimized path so translucent windows include
-          # overlapping windows behind them.
-          [[window_rule]]
-          blur = true
-          blur_optimized = false
-
           [[window_rule]]
           match.app_id = "^dev.noctalia.Noctalia$"
           default_floating = true
@@ -327,7 +419,12 @@
           default_floating_size_px = { width = 800, height = 600 }
 
           [[window_rule]]
-          match.title = "^(Picture-in-Picture|Picture in picture)$"
+          match.app_id = "^(org[.]keepassxc[.]KeePassXC|org[.]gnome[.]World[.]Secrets)$"
+          block_capture = true
+
+          [[window_rule]]
+          match.app_id = "^(firefox|librewolf)$"
+          match.title = "^(Picture-in-Picture|画中画)$"
           default_floating = true
           default_maximize = false
           default_position = { x = 20, y = 20, anchor = "bottom_right" }
@@ -360,6 +457,9 @@
           blur = false
           corner_radius = 12
 
+          [[window_rule]]
+          match.is_focused = false
+          border_effect = "niri-unfocused"
 
           # ============================================================
           # 聚焦窗口：保持半透明 + 背景毛玻璃
@@ -367,8 +467,8 @@
 
           [[window_rule]]
           match.is_focused = true
-          opacity = 0.85
           blur = true
+          blur_optimized = false
 
 
           # ============================================================
@@ -388,15 +488,6 @@
           match.namespace = "^noctalia.*"
           blur = false
 
-          # ==============================================================================
-          # Layer rules
-          # https://docs.noctalia.dev/umbriel/layer-rules/
-          [[layer_rule]]
-          match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
-          blur = true
-          blur_ignore_alpha = 0.5
-          blur_popups = true
-          blur_optimized = false
         '';
       };
 
