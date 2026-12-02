@@ -3,7 +3,7 @@
   flake.nixosModules.desktop-sheng =
     { pkgs, ... }:
     let
-      nixpakApps = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
+      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
@@ -63,17 +63,17 @@
         selfpkgs.fuzzel
 
         # browser
-        selfpkgs.brave-origin
+        mypkgs.brave-origin
         selfpkgs.librewolf
 
         # nixpak-apps
-        nixpakApps.telegram
-        nixpakApps.dingtalk
-        nixpakApps.feishu
-        nixpakApps.qq
-        nixpakApps.wechat
-        nixpakApps.wechat-uos
-        nixpakApps.heroic
+        mypkgs.telegram
+        mypkgs.dingtalk
+        mypkgs.feishu
+        mypkgs.qq
+        mypkgs.wechat
+        mypkgs.wechat-uos
+        mypkgs.heroic
 
         # gaming
         mangohud

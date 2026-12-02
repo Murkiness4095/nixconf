@@ -10,7 +10,7 @@
       ...
     }:
     let
-      nixpakApps = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
+      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
@@ -23,23 +23,23 @@
 
       environment.systemPackages = with pkgs; [
         # browser
-        selfpkgs.brave-origin
+        mypkgs.brave-origin
         selfpkgs.librewolf
 
         # chat
         selfpkgs.aerion
 
         # nixpak-apps
-        nixpakApps.vesktop # 内置 Vencord 的 Discord 替代客户端
-        nixpakApps.nheko # Desktop client for the Matrix protocol
-        nixpakApps.telegram
-        nixpakApps.dingtalk
-        nixpakApps.feishu
-        nixpakApps.qq
-        nixpakApps.wechat
-        nixpakApps.wechat-uos
-        nixpakApps.bottles
-        nixpakApps.heroic
+        mypkgs.vesktop # 内置 Vencord 的 Discord 替代客户端
+        mypkgs.nheko # Desktop client for the Matrix protocol
+        mypkgs.telegram
+        mypkgs.dingtalk
+        mypkgs.feishu
+        mypkgs.qq
+        mypkgs.wechat
+        mypkgs.wechat-uos
+        mypkgs.bottles
+        mypkgs.heroic
 
         selfpkgs.fuzzel
 
