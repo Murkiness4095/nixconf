@@ -18,6 +18,7 @@
       ...
     }:
     let
+      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
@@ -127,7 +128,7 @@
 
       environment.systemPackages = with pkgs; [
         # browser
-        selfpkgs.brave-origin
+        mypkgs.brave-origin
         selfpkgs.librewolf
 
         # chat
