@@ -23,6 +23,7 @@
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
           mypkgs.omp-gui
+          mypkgs.omp-studio
         ];
     };
 }
