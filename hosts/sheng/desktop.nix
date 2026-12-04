@@ -8,8 +8,6 @@
     in
     {
       imports = [
-        inputs.Murkiness4095.nixosModules.denial
-        inputs.Murkiness4095.nixosModules.droidloom
         inputs.umbriel.nixosModules.default
         inputs.Murkiness4095.nixosModules.steam-aarch64
 
