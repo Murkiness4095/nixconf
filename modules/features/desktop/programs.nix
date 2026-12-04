@@ -44,7 +44,7 @@
         selfpkgs.fuzzel
 
         # download
-        varia
+        (import ../../../pkgs/packages/_varia-tray.nix pkgs)
         motrix
         qbittorrent-enhanced
         yt-dlp
