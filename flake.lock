@@ -11,17 +11,18 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796570969,
-        "narHash": "sha256-LVEwfqYqJT0RKhf5KuEXxDn4MOeXRPixkCiUTArL/cY=",
-        "owner": "Murkiness4095",
-        "repo": "nix-packages",
-        "rev": "f6fdd7bb74f5f22f6354c496c5ade2ae3ec8e321",
-        "type": "github"
+        "lastModified": 1796579367,
+        "narHash": "sha256-12IHeIXuO2mPzb7SyxaUUhTme/O+QTn1Fr6tmF2rRPY=",
+        "ref": "codex/package-update-hardening",
+        "rev": "fd2200ea869ecc84aaeb407eb19e3f90e374eabf",
+        "revCount": 143,
+        "type": "git",
+        "url": "https://github.com/Murkiness4095/nix-packages"
       },
       "original": {
-        "owner": "Murkiness4095",
-        "repo": "nix-packages",
-        "type": "github"
+        "ref": "codex/package-update-hardening",
+        "type": "git",
+        "url": "https://github.com/Murkiness4095/nix-packages"
       }
     },
     "ccicnce113424": {

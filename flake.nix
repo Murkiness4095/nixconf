@@ -29,7 +29,7 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     ccicnce113424.url = "github:ccicnce113424/nix-packages";
-    Murkiness4095.url = "github:Murkiness4095/nix-packages";
+    Murkiness4095.url = "git+https://github.com/Murkiness4095/nix-packages?ref=codex/package-update-hardening";
     disko.url = "github:nix-community/disko/latest";
     impermanence.url = "github:nix-community/impermanence";
     preservation.url = "github:nix-community/preservation";
