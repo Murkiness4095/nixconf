@@ -144,7 +144,7 @@
         yt-dlp
 
         # media
-        selfpkgs.kazumi
+        mypkgs.kazumi
         obs-studio
         celluloid # video
         imv # image
@@ -188,7 +188,7 @@
         # gaming
         heroic
         hmcl
-        selfpkgs.hyprism
+        mypkgs.hyprism
         mangohud
         # proton/wine
         protonplus

@@ -11,11 +11,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796381942,
-        "narHash": "sha256-r+yh6M7nL2tnwYfYaF73A55Of9Nl4mKwjU92jyr9SXk=",
+        "lastModified": 1796570969,
+        "narHash": "sha256-LVEwfqYqJT0RKhf5KuEXxDn4MOeXRPixkCiUTArL/cY=",
         "owner": "Murkiness4095",
         "repo": "nix-packages",
-        "rev": "a2a56a11f8b3347b03313cbe63151373ba67b91a",
+        "rev": "f6fdd7bb74f5f22f6354c496c5ade2ae3ec8e321",
         "type": "github"
       },
       "original": {

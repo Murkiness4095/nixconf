@@ -28,8 +28,6 @@
 
         # chat
         selfpkgs.aerion
-
-        # nixpak-apps
         mypkgs.vesktop # 内置 Vencord 的 Discord 替代客户端
         mypkgs.nheko # Desktop client for the Matrix protocol
         mypkgs.telegram
@@ -61,7 +59,7 @@
         selfpkgs.kitty
 
         # media
-        selfpkgs.kazumi
+        kazumi
         obs-studio
         celluloid # video
         imv # image
@@ -88,7 +86,7 @@
         inetutils
         mission-center
         # ssh
-        selfpkgs.dengshell
+        mypkgs.dengshell
 
         # 剪贴板
         wl-clipboard
@@ -96,7 +94,7 @@
 
         # gaming
         hmcl
-        selfpkgs.hyprism
+        mypkgs.hyprism
         mangohud
         # proton/wine
         protonplus
