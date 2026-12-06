@@ -21,8 +21,6 @@
 
         self.nixosModules.i18n
         self.nixosModules.display-control
-        # self.nixosModules.pipewire
-        # self.nixosModules.power
       ];
 
       programs.niri = {
@@ -45,13 +43,6 @@
         ""
         "${selfpkgs.umbriel}/bin/umbriel"
       ];
-
-      # programs.denial.enable = true;
-      # virtualisation.droidloom = {
-      #   enable = true;
-      #   gapps = true;
-      #   user = "fall_dust";
-      # };
 
       programs.noctalia = {
         enable = true;
