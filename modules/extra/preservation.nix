@@ -32,8 +32,14 @@
               file = "/etc/machine-id";
               inInitrd = true;
             }
-            { file = "/etc/ssh/ssh_host_ed25519_key"; mode = "0600"; }
-            { file = "/etc/ssh/ssh_host_ed25519_key.pub"; mode = "0644"; }
+            {
+              file = "/etc/ssh/ssh_host_ed25519_key";
+              mode = "0600";
+            }
+            {
+              file = "/etc/ssh/ssh_host_ed25519_key.pub";
+              mode = "0644";
+            }
           ];
 
           users.${user} = {
