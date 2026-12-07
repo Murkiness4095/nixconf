@@ -167,7 +167,6 @@
           use_event_reminders = true
 
           [control_center]
-          circular_avatar = true
           hidden_tabs = [
             "media",
             "audio",
@@ -509,10 +508,10 @@
           name = "community"
 
           [shell]
-          app_icon_colorize = false
           avatar_path = ""
           button_borders = true
           card_borders = true
+          circular_avatar = true
           clipboard_auto_paste = "auto"
           clipboard_confirm_clear_history = true
           clipboard_enabled = true
