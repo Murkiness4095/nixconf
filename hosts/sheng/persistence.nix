@@ -39,10 +39,12 @@
             ".config"
             ".local/share"
             ".local/state"
+
             ".vscode"
             ".var"
             ".agents"
             ".codex"
+            ".kephal"
             ".omp"
             ".pi"
             "Games"

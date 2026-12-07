@@ -64,6 +64,7 @@
 
               ".agents"
               ".codex"
+              ".kephal"
               ".omp"
               ".pi"
 
