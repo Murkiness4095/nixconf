@@ -112,7 +112,7 @@
         selfpkgs.kitty
 
         # media
-        mypkgs.kazumi
+        kazumi
         obs-studio
         celluloid # video
         imv # image
