@@ -7,17 +7,19 @@
       ...
     }:
     let
-      selfpkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
+      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
+      llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
       environment.systemPackages =
         with pkgs;
         [
-          antigravity-cli
-          codex
-          opencode
-          selfpkgs.oh-my-pi
-          selfpkgs.kephal
+          llm-agents.antigravity-cli
+          llm-agents.codex
+          llm-agents.opencode
+          llm-agents.omp
+          llm-agents.pi
+          mypkgs.kephal
           bun
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
