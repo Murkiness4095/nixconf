@@ -8,6 +8,7 @@
       "https://ccicnce113424.cachix.org"
       "https://nix-packages.cachix.org"
       "https://nixos-sheng.cachix.org"
+      "https://cache.numtide.com"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -17,6 +18,7 @@
       "ccicnce113424.cachix.org-1:OWV4fSkx7o7TinVCSD98zPG8udShCIjhyaAdOIRNetw="
       "nix-packages.cachix.org-1:Mx8MBa+WI8CVVfbGr2MArBvR6ZYkiuoRjmuwMR5nkAk="
       "nixos-sheng.cachix.org-1:sZk2C+LKVnPSRyGGprFft8ZFXUF07Hr/XiQFOyOp+yY="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 
@@ -29,7 +31,8 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     ccicnce113424.url = "github:ccicnce113424/nix-packages";
-    Murkiness4095.url = "git+https://github.com/Murkiness4095/nix-packages?ref=codex/package-update-hardening";
+    llm-agents.url = "github:numtide/llm-agents.nix";
+    Murkiness4095.url = "git+https://github.com/Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";
     impermanence.url = "github:nix-community/impermanence";
     preservation.url = "github:nix-community/preservation";
