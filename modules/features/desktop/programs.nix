@@ -24,7 +24,7 @@
       environment.systemPackages = with pkgs; [
         # browser
         mypkgs.brave-origin
-        selfpkgs.librewolf
+        mypkgs.librewolf
 
         # chat
         selfpkgs.aerion
@@ -53,6 +53,7 @@
         selfpkgs.floral-notepaper
         kdePackages.kate
         kdePackages.plasma-integration
+        mypkgs.tine
 
         # terminal
         selfpkgs.alacritty
