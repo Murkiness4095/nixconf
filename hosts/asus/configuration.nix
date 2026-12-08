@@ -37,12 +37,12 @@
         self.nixosModules.agents
 
         # services
-        self.nixosModules.adguardhome
+        # self.nixosModules.adguardhome
         self.nixosModules.podman
         # self.nixosModules.litellm
 
         # proxy
-        # self.nixosModules.honk-core
+        self.nixosModules.flclash
         self.nixosModules.mihomo
         # self.nixosModules.sing-box
         self.nixosModules.sub-store
