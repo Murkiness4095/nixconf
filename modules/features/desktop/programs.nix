@@ -42,7 +42,7 @@
         selfpkgs.fuzzel
 
         # download
-        (import ../../../pkgs/packages/_varia-tray.nix pkgs)
+        selfpkgs.varia
         motrix
         qbittorrent-enhanced
         yt-dlp
@@ -109,7 +109,6 @@
         # 截图
         grim
         slurp
-        satty # 截图编辑标注
 
         file-roller # 解压工具
 
