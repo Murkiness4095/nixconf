@@ -36,6 +36,13 @@
           hash = "sha256-FmOIP6+B6eaa8Eg1Ueh/2EjxRlzQZnwYL4bipRtj+PU=";
         };
 
+        # 上游假设 aria2 是 aria2-next 分支（支持 --state-dir），而 nixpkgs
+        # 的 aria2 1.37 没有该选项。去掉它后由 aria2 在下载文件旁维护
+        # .aria2 续传数据，Varia 自己的下载列表仍保存在 ~/.varia。
+        postPatch = ''
+          sed -i '/--state-dir=/d' src/download/aria2_instance.py
+        '';
+
         nativeBuildInputs = with pkgs; [
           meson
           ninja
