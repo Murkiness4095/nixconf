@@ -82,6 +82,9 @@
         preFixup = ''
           makeWrapperArgs+=(
             "''${gappsWrapperArgs[@]}"
+            # 托盘子进程会重新启动 Python；Nix 的 sitecustomize 会把
+            # NIX_PYTHONPATH 从环境中删除，导致子进程找不到 gi。
+            --prefix PYTHONPATH : "${pkgs.python3Packages.pygobject3}/${pkgs.python3.sitePackages}"
             --add-flag "${aria2c}"
             --add-flag "${ffmpeg}"
             --add-flag "${sevenzip}"
