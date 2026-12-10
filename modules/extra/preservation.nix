@@ -61,6 +61,7 @@
               ".android"
               ".vscode"
               ".var"
+              ".varia"
 
               ".agents"
               ".codex"
