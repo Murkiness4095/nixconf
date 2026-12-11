@@ -140,7 +140,7 @@
         # 截图
         grim
         slurp
-        satty # 截图编辑标注
+        mypkgs.shotori
 
         file-roller # 解压工具
 
