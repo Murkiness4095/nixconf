@@ -24,6 +24,7 @@
       environment.systemPackages = with pkgs; [
         # browser
         mypkgs.brave-origin
+        mypkgs.helium
         mypkgs.librewolf
 
         # chat
@@ -88,6 +89,7 @@
         mission-center
         # ssh
         mypkgs.dengshell
+        mypkgs.meatshell
 
         # 剪贴板
         wl-clipboard
@@ -109,6 +111,7 @@
         # 截图
         grim
         slurp
+        mypkgs.shotori
 
         file-roller # 解压工具
 
@@ -127,6 +130,8 @@
         warehouse
 
         nwg-look # 设置gtk主题
+
+        mypkgs.onekey-wallet
 
         # system-pkgs
         mesa-demos
