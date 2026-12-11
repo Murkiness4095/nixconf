@@ -4,8 +4,7 @@
       "https://cache.nixos.org"
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
-      "https://cache.xinux.uz"
-      "https://ccicnce113424.cachix.org"
+      # "https://cache.xinux.uz"
       "https://nix-packages.cachix.org"
       "https://nixos-sheng.cachix.org"
       "https://cache.numtide.com"
@@ -14,8 +13,7 @@
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
-      "ccicnce113424.cachix.org-1:OWV4fSkx7o7TinVCSD98zPG8udShCIjhyaAdOIRNetw="
+      # "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
       "nix-packages.cachix.org-1:Mx8MBa+WI8CVVfbGr2MArBvR6ZYkiuoRjmuwMR5nkAk="
       "nixos-sheng.cachix.org-1:sZk2C+LKVnPSRyGGprFft8ZFXUF07Hr/XiQFOyOp+yY="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
@@ -30,7 +28,6 @@
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    ccicnce113424.url = "github:ccicnce113424/nix-packages";
     llm-agents.url = "github:numtide/llm-agents.nix";
     Murkiness4095.url = "git+https://github.com/Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";

@@ -2,11 +2,11 @@
 {
   flake.nixosModules.honk-core = {
     imports = [
-      inputs.ccicnce113424.nixosModules.honk-core
+      inputs.Murkiness4095.nixosModules.honk-core
     ];
 
     nixpkgs.overlays = [
-      inputs.ccicnce113424.overlays.default
+      inputs.Murkiness4095.overlays.default
     ];
 
     services.honk-core = {

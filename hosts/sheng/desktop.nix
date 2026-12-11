@@ -18,6 +18,10 @@
         self.nixosModules.gtk
       ];
 
+      nixpkgs.overlays = [
+        inputs.Murkiness4095.overlays.default
+      ];
+
       environment.etc."niri/host.kdl".text = ''
         input {
           disable-power-key-handling
