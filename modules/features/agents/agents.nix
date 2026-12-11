@@ -16,9 +16,11 @@
         [
           llm-agents.antigravity-cli
           llm-agents.codex
+          llm-agents.claude-code
           llm-agents.opencode
           llm-agents.omp
           llm-agents.pi
+          mypkgs.dimcode
           mypkgs.kephal
           bun
         ]
