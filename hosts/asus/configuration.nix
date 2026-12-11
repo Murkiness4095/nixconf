@@ -42,7 +42,8 @@
         # self.nixosModules.litellm
 
         # proxy
-        self.nixosModules.flclash
+        # self.nixosModules.dae
+        # self.nixosModules.flclash
         self.nixosModules.mihomo
         # self.nixosModules.sing-box
         self.nixosModules.sub-store
