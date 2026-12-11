@@ -22,6 +22,7 @@
             "/var/lib/systemd"
             "/etc/NetworkManager/system-connections"
             "/etc/asusd"
+            "/etc/dae"
             "/etc/honk"
             "/etc/libvirt"
             "/etc/nixos"
@@ -55,6 +56,7 @@
               "Videos"
 
               ".config"
+              ".local/bin"
               ".local/share"
               ".local/state"
               ".ssh"
@@ -65,6 +67,7 @@
 
               ".agents"
               ".codex"
+              ".cua-driver"
               ".kephal"
               ".omp"
               ".pi"
