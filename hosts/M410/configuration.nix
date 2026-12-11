@@ -129,7 +129,7 @@
       environment.systemPackages = with pkgs; [
         # browser
         mypkgs.brave-origin
-        selfpkgs.librewolf
+        mypkgs.librewolf
 
         # chat
         telegram-desktop

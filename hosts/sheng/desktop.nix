@@ -90,7 +90,7 @@
 
         # browser
         mypkgs.brave-origin
-        selfpkgs.librewolf
+        mypkgs.librewolf
 
         # nixpak-apps
         mypkgs.telegram
