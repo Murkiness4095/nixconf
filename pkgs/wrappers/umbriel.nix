@@ -22,6 +22,16 @@
             return vec4(color * alpha, alpha);
           }
         '';
+
+      annotateLastScreenshot = pkgs.writeShellScript "annotate-last-screenshot" ''
+        set -eu
+        image=$(mktemp --suffix=.png)
+        if ! ${pkgs.wl-clipboard}/bin/wl-paste --type image/png > "$image" 2>/dev/null || [ ! -s "$image" ]; then
+          ${pkgs.libnotify}/bin/notify-send "没有可批注的截图" "先按 Print 截图，再按 Super+Print"
+          exit 1
+        fi
+        exec noctalia msg annotate "$image"
+      '';
     in
     {
       imports = [
@@ -317,8 +327,14 @@
           # 当前显示器截图
           "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 
+          # 当前窗口截图
+          "Alt+Print" = "spawn noctalia msg screenshot-window"
+
+          # 长截图：打开 Shotori 后按 Ctrl+L
+          "Shift+Print" = "spawn shotori"
+
           # 截图并进入 Noctalia 标注器
-          "Super+Print" = "spawn noctalia msg screenshot-annotate"
+          "Super+Print" = "spawn ${annotateLastScreenshot}"
         '';
       };
 

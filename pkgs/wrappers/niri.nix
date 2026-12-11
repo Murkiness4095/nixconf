@@ -6,6 +6,17 @@
       pkgs,
       ...
     }:
+    let
+      annotateLastScreenshot = pkgs.writeShellScript "annotate-last-screenshot" ''
+        set -eu
+        image=$(mktemp --suffix=.png)
+        if ! ${pkgs.wl-clipboard}/bin/wl-paste --type image/png > "$image" 2>/dev/null || [ ! -s "$image" ]; then
+          ${pkgs.libnotify}/bin/notify-send "没有可批注的截图" "先按 Print 截图，再按 Super+Print"
+          exit 1
+        fi
+        exec noctalia msg annotate "$image"
+      '';
+    in
     {
       imports = [ wlib.wrapperModules.niri ];
 
@@ -325,8 +336,9 @@
             Print { screenshot; }
             Ctrl+Print { screenshot-screen; }
             Alt+Print { screenshot-window; }
-            Shift+Print { spawn "/home/fall_dust/data/Programs/wayscrollshot/wayscrollshot"; }
-            Super+Print { spawn "sh" "-c" "wl-paste -t image/png | satty --filename -"; }
+            // 长截图：打开 Shotori 后按 Ctrl+L
+            Shift+Print { spawn "shotori"; }
+            Super+Print { spawn "${annotateLastScreenshot}"; }
 
             // Applications such as remote-desktop clients and software KVM switches may
             // request that niri stops processing the keyboard shortcuts defined here
