@@ -201,6 +201,7 @@
           "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
           "Mod+Shift+P" = { action = "dpms-off", repeat = false }
           "Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+          "Super+Alt+S" = { action = "spawn sh -c \"pkill orca || exec orca\"", repeat = false }
 
           "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
           "XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
