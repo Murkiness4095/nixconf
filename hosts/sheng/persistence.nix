@@ -1,15 +1,12 @@
-{ inputs, ... }:
+{ ... }:
 {
   flake.nixosModules.sheng-persistence =
     { user, ... }:
     {
-      imports = [
-        (import "${inputs.nixos-sheng}/examples/tmpfs-root.nix" {
-          inherit inputs user;
-        })
-      ];
+      my.preservation.persistPath = "/sysroot-storage";
 
       sheng.rootfs.tmpfsRoot = {
+        enable = true;
         size = "25%";
         persistHome = false;
       };
@@ -21,43 +18,31 @@
             directory = "/root/.ssh";
             mode = "0700";
           }
-          "/var/lib/power-profiles-daemon"
-          "/var/lib/upower"
           "/srv/tftp"
-          {
-            directory = "/var/log/journal";
-            group = "systemd-journal";
-            mode = "2755";
-          }
         ];
 
         users.${user} = {
-          commonMountOptions = [ "x-gvfs-hide" ];
           directories = [
             # Current config checkout; do not lose it with the volatile home.
             "Downloads"
-            ".config"
-            ".local/share"
-            ".local/state"
-
-            ".vscode"
-            ".var"
-            ".agents"
-            ".codex"
-            ".kephal"
-            ".omp"
-            ".pi"
-            "Games"
-            ".renpy"
-            ".steam"
-            ".wine"
-
-            ".cache/fuzzel"
+            "Documents"
+            "Pictures"
             {
               directory = ".local/share/keyrings";
               mode = "0700";
             }
+
+            # Desktop-only state
+            ".kephal"
+            ".vscode"
+            ".var"
+            "Games"
+            ".renpy"
+            ".steam"
+            ".wine"
           ];
+
+          files = [ ".cache/fuzzel" ];
         };
       };
 

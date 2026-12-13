@@ -1,88 +1,72 @@
 { inputs, ... }:
 {
   flake.nixosModules.preservation =
-    { user, ... }:
+    {
+      config,
+      lib,
+      user,
+      ...
+    }:
+    let
+      cfg = config.my.preservation;
+    in
     {
       imports = [
         inputs.preservation.nixosModules.default
       ];
 
-      systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+      options.my.preservation.persistPath = lib.mkOption {
+        type = lib.types.str;
+        default = "/persist";
+        description = "Persistent storage backing the shared preservation rules.";
+      };
 
-      preservation = {
-        enable = true;
+      config = {
+        systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
 
-        preserveAt."/persist" = {
-          directories = [
-            "/var/log"
-            "/var/lib"
-            "/var/lib/bluetooth"
-            "/var/lib/flatpak"
-            "/var/lib/nixos"
-            "/var/lib/systemd"
-            "/etc/NetworkManager/system-connections"
-            "/etc/asusd"
-            "/etc/dae"
-            "/etc/honk"
-            "/etc/libvirt"
-            "/etc/nixos"
-          ];
+        preservation = {
+          enable = true;
 
-          files = [
-            {
-              file = "/etc/machine-id";
-              inInitrd = true;
-            }
-            {
-              file = "/etc/ssh/ssh_host_ed25519_key";
-              mode = "0600";
-            }
-            {
-              file = "/etc/ssh/ssh_host_ed25519_key.pub";
-              mode = "0644";
-            }
-          ];
-
-          users.${user} = {
-            commonMountOptions = [ "x-gvfs-hide" ];
+          preserveAt.${cfg.persistPath} = {
             directories = [
-              "Desktop"
-              "Documents"
-              "Downloads"
-              "Music"
-              "Pictures"
-              "Public"
-              "Templates"
-              "Videos"
-
-              ".config"
-              ".local/bin"
-              ".local/share"
-              ".local/state"
-              ".ssh"
-              ".android"
-              ".vscode"
-              ".var"
-              ".varia"
-
-              ".agents"
-              ".codex"
-              ".cua-driver"
-              ".kephal"
-              ".omp"
-              ".pi"
-
-              "Games"
-              ".renpy"
-              ".minecraft"
-              ".hmcl"
-              ".steam"
-              ".wine"
+              "/var/log"
+              "/var/lib"
+              "/etc/NetworkManager/system-connections"
+              "/etc/nixos"
             ];
 
             files = [
-              ".cache/fuzzel"
+              {
+                file = "/etc/machine-id";
+                inInitrd = true;
+              }
+              {
+                file = "/etc/ssh/ssh_host_ed25519_key";
+                mode = "0600";
+              }
+              {
+                file = "/etc/ssh/ssh_host_ed25519_key.pub";
+                mode = "0644";
+              }
             ];
+
+            users.${user} = {
+              commonMountOptions = [ "x-gvfs-hide" ];
+              directories = [
+                ".config"
+                ".local/share"
+                ".local/state"
+                {
+                  directory = ".ssh";
+                  mode = "0700";
+                }
+
+                ".agents"
+                ".codex"
+                ".omp"
+                ".pi"
+              ];
+            };
           };
         };
       };

@@ -5,9 +5,11 @@
   ...
 }:
 {
-  flake.nixosConfigurations.sheng = inputs.nixos-sheng.nixosConfigurations.sheng-dual-efi-generations.extendModules {
-    modules = [ self.nixosModules.node-sheng ];
-  };
+  flake.nixosConfigurations.sheng =
+    inputs.nixos-sheng.nixosConfigurations.sheng-dual-efi-generations.extendModules
+      {
+        modules = [ self.nixosModules.node-sheng ];
+      };
 
   flake.nixosModules.node-sheng = { ... }: {
     # Add architecture-independent modules from your own configuration here.
@@ -19,6 +21,7 @@
       self.nixosModules.power
       self.nixosModules.zram
 
+      self.nixosModules.preservation
       self.nixosModules.sheng-persistence
       self.nixosModules.sops-nix
 

@@ -31,6 +31,7 @@
 
         self.diskoConfigurations.asus
         self.nixosModules.preservation
+        self.nixosModules.asus-preservation
         self.nixosModules.sops-nix
 
         # agents
