@@ -23,6 +23,12 @@
           default = "$6$4W.SQiUcbZlEzn27$7mJVzEWZWtwRELuR/VBImj2hDUQTFMo3ZkMZ4yI4YQ9hlDqPXwslAASB7fmauTAfi3Cnj08Zz0N2yBlVCu9Hb0";
         };
 
+        hashedPasswordFile = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "File containing the hashed password. Takes precedence over hashedPassword.";
+        };
+
         extraGroups = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [
@@ -63,7 +69,8 @@
 
           users.users.${cfg.name} = {
             isNormalUser = true;
-            hashedPassword = cfg.hashedPassword;
+            hashedPassword = lib.mkIf (cfg.hashedPasswordFile == null) cfg.hashedPassword;
+            hashedPasswordFile = lib.mkIf (cfg.hashedPasswordFile != null) cfg.hashedPasswordFile;
             extraGroups = cfg.extraGroups;
             openssh.authorizedKeys.keys = cfg.keys;
           };

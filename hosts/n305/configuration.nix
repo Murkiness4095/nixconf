@@ -56,28 +56,7 @@
     services.thermald.enable = true;
 
     # --- 开启自定义模块 ---
-    my.base.user = {
-      enable = true;
-      name = "fall_dust";
-      hashedPassword = "$6$4W.SQiUcbZlEzn27$7mJVzEWZWtwRELuR/VBImj2hDUQTFMo3ZkMZ4yI4YQ9hlDqPXwslAASB7fmauTAfi3Cnj08Zz0N2yBlVCu9Hb0";
-
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "input"
-        "podman"
-        "libvirtd"
-        "kvm"
-      ];
-
-      keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHpr2d4l3Qr9w0DK/jgVPBnCWfT9rPYnBNFr6Rw/86ov"
-      ];
-
-      rootKeys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHpr2d4l3Qr9w0DK/jgVPBnCWfT9rPYnBNFr6Rw/86ov"
-      ];
-    };
+    my.base.user.enable = true;
 
     # Sub-Store 订阅管理器（模块导入后仍需显式启用，否则 mkIf 不产出任何配置）
     services.sub-store = {
