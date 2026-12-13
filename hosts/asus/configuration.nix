@@ -32,6 +32,7 @@
         self.diskoConfigurations.asus
         self.nixosModules.preservation
         self.nixosModules.asus-preservation
+        self.modules.nixos.sunshine
         self.nixosModules.sops-nix
 
         # agents
@@ -99,6 +100,8 @@
         enable = true;
         port = 3002;
       };
+
+      my.sunshine.enable = true;
 
       fileSystems."/mnt/data" = {
         device = "/dev/disk/by-uuid/31fcdaf7-ef08-4782-a498-bb2aeb51dc17";

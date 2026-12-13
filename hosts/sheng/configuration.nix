@@ -23,6 +23,7 @@
 
       self.nixosModules.preservation
       self.nixosModules.sheng-persistence
+      self.modules.nixos.sunshine
       self.nixosModules.sops-nix
 
       self.nixosModules.mihomo
@@ -46,6 +47,7 @@
       allowedUDPPorts = [ ];
     };
     services.shengSerialConsole.enable = true;
+    my.sunshine.enable = true;
 
     # --- 开启自定义模块 ---
     my.base.user.enable = true;

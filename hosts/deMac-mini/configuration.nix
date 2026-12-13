@@ -5,14 +5,20 @@
 }:
 {
   flake.darwinConfigurations.deMac-mini = inputs.nix-darwin.lib.darwinSystem {
+    system = "aarch64-darwin";
     modules = [
-      self.darwinModules.node-deMac-mini
+      self.modules.darwin.node-deMac-mini
     ];
   };
 
-  flake.darwinModules.node-deMac-mini = { pkgs, ... }: {
+  flake.modules.darwin.node-deMac-mini = {
     imports = [
-      self.darwinModules.base
+      self.modules.darwin.base
+      self.modules.darwin.sunshine
     ];
+
+    networking.hostName = "deMac-mini";
+    system.primaryUser = "fall_dust";
+    my.sunshine.enable = true;
   };
 }
