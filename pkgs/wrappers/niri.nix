@@ -9,11 +9,31 @@
     let
       annotateLastScreenshot = pkgs.writeShellScript "annotate-last-screenshot" ''
         set -eu
-        image=$(mktemp --suffix=.png)
-        if ! ${pkgs.wl-clipboard}/bin/wl-paste --type image/png > "$image" 2>/dev/null || [ ! -s "$image" ]; then
+
+        types=$(${pkgs.wl-clipboard}/bin/wl-paste --list-types 2>/dev/null || true)
+        case "''${types}" in
+          *image/png*)
+            image=$(${pkgs.coreutils}/bin/mktemp --suffix=.png)
+            ${pkgs.wl-clipboard}/bin/wl-paste --type image/png > "$image"
+            exec noctalia msg annotate "$image"
+            ;;
+        esac
+
+        image=$(
+          ${pkgs.findutils}/bin/find "''${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots" \
+            -maxdepth 1 -type f \
+            \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
+            -printf '%T@ %p\n' 2>/dev/null \
+            | ${pkgs.coreutils}/bin/sort -nr \
+            | ${pkgs.coreutils}/bin/head -n1 \
+            | ${pkgs.coreutils}/bin/cut -d' ' -f2-
+        )
+
+        if [ -z "$image" ] || [ ! -f "$image" ]; then
           ${pkgs.libnotify}/bin/notify-send "没有可批注的截图" "先按 Print 截图，再按 Super+Print"
           exit 1
         fi
+
         exec noctalia msg annotate "$image"
       '';
     in
