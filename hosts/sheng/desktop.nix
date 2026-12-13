@@ -127,7 +127,7 @@
         splayer-next # 开源wyy客户端
 
         # office
-        libreoffice
+        mypkgs.libreoffice
 
         # tools
         localsend

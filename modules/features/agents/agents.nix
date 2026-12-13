@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   flake.nixosModules.agents =
     {
@@ -22,6 +22,7 @@
           llm-agents.pi
           mypkgs.dimcode
           mypkgs.kephal
+          mypkgs.kephal-zui
           bun
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
