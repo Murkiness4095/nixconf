@@ -20,61 +20,81 @@
     let
       cfg = config.services.sub-store;
 
-      # 与 sub-store.nix 一致：用上游官方 2.42.3 后端，避免 nixpkgs 旧版本不识别 mihomoConfig。
-      sub-store-backend = pkgs.buildNpmPackage (finalAttrs: {
-        pname = "sub-store";
-        version = "2.42.3";
+      # 与 sub-store.nix 一致：用上游官方 2.44.49 后端，避免 nixpkgs 旧版本不识别 mihomoConfig。
+      sub-store-backend = pkgs.buildNpmPackage (
+        finalAttrs:
+        let
+          upstreamSrc = pkgs.fetchFromGitHub {
+            owner = "sub-store-org";
+            repo = "Sub-Store";
+            tag = finalAttrs.version;
+            hash = "sha256-hv5JeFXJPpTxi1P+NOMliPFTHeUHCvcyH8L4apitjkE=";
+          };
+        in
+        {
+          pname = "sub-store";
+          version = "2.44.49";
 
-        src = pkgs.fetchFromGitHub {
-          owner = "sub-store-org";
-          repo = "Sub-Store";
-          tag = finalAttrs.version;
-          hash = "sha256-xiWmZ3iCmMUqY7v6Vbs6ksKTZVpKNkWK7Z5o6nTrfsE=";
-        };
+          # 上游的 shoutrrr-ts tarball 在 pnpm-lock.yaml 里缺少 integrity，
+          # pnpm 11 会拒绝安装。这里补上校验过的 sha512，不跳过校验。
+          src =
+            pkgs.runCommandLocal "sub-store-${finalAttrs.version}-src"
+              {
+                nativeBuildInputs = [ pkgs.gnused ];
+              }
+              ''
+                cp -r ${upstreamSrc} $out
+                chmod -R u+w $out
+                substituteInPlace $out/backend/pnpm-lock.yaml \
+                  --replace-fail \
+                  'resolution: {tarball: https://github.com/Delusions6515/shoutrrr-ts/releases/download/v0.2.0/shoutrrr-ts-0.2.0.tgz}' \
+                  'resolution: {integrity: sha512-K/Cj26Dbg1epa163VfprhsP50aFmGTi71ocI9ch0uSZFdUr+P11bgLGdk88bX2w/w/nlwm8jZJ5dCugfYhqDUw==, tarball: https://github.com/Delusions6515/shoutrrr-ts/releases/download/v0.2.0/shoutrrr-ts-0.2.0.tgz}'
+              '';
 
-        sourceRoot = "${finalAttrs.src.name}/backend";
+          sourceRoot = "${finalAttrs.src.name}/backend";
 
-        nativeBuildInputs = [
-          pkgs.makeBinaryWrapper
-          pkgs.pnpm_11
-        ];
+          nativeBuildInputs = [
+            pkgs.makeBinaryWrapper
+            pkgs.pnpm_11
+          ];
 
-        npmDeps = null;
-        pnpmDeps = pkgs.fetchPnpmDeps {
-          inherit (finalAttrs)
-            pname
-            version
-            src
-            sourceRoot
-            ;
-          pnpm = pkgs.pnpm_11;
-          fetcherVersion = 4;
-          hash = "sha256-EhLZOQGjc3A3wLsJyeV9P0woAewK8GWpQnyIRIYVgB8=";
-        };
+          npmDeps = null;
+          pnpmDeps = pkgs.fetchPnpmDeps {
+            inherit (finalAttrs)
+              pname
+              version
+              src
+              sourceRoot
+              ;
+            pnpm = pkgs.pnpm_11;
+            fetcherVersion = 4;
+            hash = "sha256-oGSuTF2mVg9Cy3wvwYMENlrCdmWzJzvhPgOe9RiQWps=";
+          };
 
-        npmConfigHook = pkgs.pnpmConfigHook;
-        npmBuildScript = "bundle:esbuild";
+          npmConfigHook = pkgs.pnpmConfigHook;
+          npmBuildScript = "bundle:esbuild";
 
-        installPhase = ''
-          runHook preInstall
+          installPhase = ''
+            runHook preInstall
 
-          mkdir -p $out/share
-          cp -r dist $out/share/sub-store
-          makeWrapper ${lib.getExe pkgs.bun} $out/bin/sub-store \
-            --add-flags "$out/share/sub-store/sub-store.bundle.js"
+            mkdir -p $out/share
+            cp -r dist $out/share/sub-store
+            makeWrapper ${lib.getExe pkgs.bun} $out/bin/sub-store \
+              --add-flags "$out/share/sub-store/sub-store.bundle.js"
 
-          runHook postInstall
-        '';
+            runHook postInstall
+          '';
 
-        meta = {
-          description = "Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket (Bun runtime)";
-          homepage = "https://github.com/sub-store-org/Sub-Store";
-          changelog = "https://github.com/sub-store-org/Sub-Store/releases/tag/${finalAttrs.version}";
-          license = lib.licenses.agpl3Only;
-          mainProgram = "sub-store";
-          platforms = lib.platforms.all;
-        };
-      });
+          meta = {
+            description = "Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket (Bun runtime)";
+            homepage = "https://github.com/sub-store-org/Sub-Store";
+            changelog = "https://github.com/sub-store-org/Sub-Store/releases/tag/${finalAttrs.version}";
+            license = lib.licenses.agpl3Only;
+            mainProgram = "sub-store";
+            platforms = lib.platforms.all;
+          };
+        }
+      );
 
       # StateDirectory 传的是相对 /var/lib 的目录名，这里从 dataDir 反推
       stateDirName = lib.last (lib.splitString "/" cfg.dataDir);
@@ -103,10 +123,10 @@
         package = lib.mkOption {
           type = lib.types.package;
           default = sub-store-backend;
-          defaultText = lib.literalExpression "sub-store-backend (upstream 2.42.3, Bun runtime)";
+          defaultText = lib.literalExpression "sub-store-backend (upstream 2.44.49, Bun runtime)";
           description = ''
             Sub-Store 后端包（提供 bin/sub-store）。
-            默认使用本模块自带的 2.42.3 官方后端，并以 Bun 作为运行时。
+            默认使用本模块自带的 2.44.49 官方后端，并以 Bun 作为运行时。
           '';
         };
 
