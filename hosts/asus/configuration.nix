@@ -102,6 +102,7 @@
       };
 
       my.sunshine.enable = true;
+      my.sunshine.autoStart = false;
 
       fileSystems."/mnt/data" = {
         device = "/dev/disk/by-uuid/31fcdaf7-ef08-4782-a498-bb2aeb51dc17";

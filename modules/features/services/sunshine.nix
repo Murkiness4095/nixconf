@@ -34,6 +34,12 @@ let
             sunshine_name = "living-room";
           };
         };
+
+        autoStart = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Start Sunshine automatically with the graphical session.";
+        };
       };
 
       config.environment.systemPackages = lib.mkIf cfg.enable [ pkgs.sunshine ];
@@ -50,7 +56,7 @@ in
       config = lib.mkIf config.my.sunshine.enable {
         services.sunshine = {
           enable = true;
-          autoStart = true;
+          autoStart = config.my.sunshine.autoStart;
           openFirewall = true;
           capSysAdmin = config.my.sunshine.capSysAdmin;
           settings = config.my.sunshine.settings;
@@ -81,8 +87,8 @@ in
               "${pkgs.sunshine}/bin/sunshine"
               "${configFile}"
             ];
-            RunAtLoad = true;
-            KeepAlive = true;
+            RunAtLoad = cfg.autoStart;
+            KeepAlive = cfg.autoStart;
             ProcessType = "Interactive";
             LimitLoadToSessionType = "Aqua";
           };
