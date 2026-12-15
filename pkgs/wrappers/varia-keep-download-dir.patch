@@ -1,0 +1,43 @@
+--- a/varia/variamain.py
++++ b/varia/variamain.py
+@@ -363,8 +363,12 @@
+         dialog.present(self)
+ 
+     def save_appconf(self):
++        appconf_to_save = self.appconf
++        if download_directory_pin is not None and self.appconf['download_directory'] == download_directory_pin[1]:
++            appconf_to_save = dict(self.appconf)
++            appconf_to_save['download_directory'] = download_directory_pin[0]
+         with open(os.path.join(self.appdir, 'varia.conf'), 'w') as f:
+-            json.dump(self.appconf, f)
++            json.dump(appconf_to_save, f)
+         print("Config saved")
+ 
+     def exit_or_tray(self, app, variaapp):
+@@ -680,7 +684,10 @@
+     def quit_action(self, action, parameter):
+         self.win.quit_action_received(self)
+ 
++download_directory_pin = None
++
+ def main(version, aria2cexec, ffmpegexec, sevenzexec, jsruntimeexec, issnap, pkgdatadir, arguments):
++    global download_directory_pin
+     if os.name == 'nt' or os.uname().sysname == 'Darwin': # Varia server only used on Windows/Mac to send data to the already running instance.
+         if not start_varia_server():
+             send_to_varia_instance(arguments)
+@@ -789,8 +796,13 @@
+             appconf.update(json.load(f))
+         
+         if os.path.exists(appconf['download_directory']) == False:
+-            appconf['download_directory'] = download_directory
+-            print("Download directory from config not found, reset to default.")
++            if os.path.isdir(os.path.dirname(appconf['download_directory'])):
++                appconf['download_directory'] = download_directory
++                print("Download directory from config not found, reset to default.")
++            else:
++                download_directory_pin = (appconf['download_directory'], download_directory)
++                appconf['download_directory'] = download_directory
++                print("Download directory from config is not available, keeping it for later.")
+         
+         if appconf['torrent_download_directory_custom_enabled'] == '1' and os.path.exists(appconf['torrent_download_directory']) == False:
+             appconf['torrent_download_directory'] = download_directory

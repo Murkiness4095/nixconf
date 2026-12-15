@@ -41,6 +41,10 @@
         # .aria2 续传数据，Varia 自己的下载列表仍保存在 ~/.varia。
         postPatch = ''
           sed -i '/--state-dir=/d' src/download/aria2_instance.py
+
+          # 下载目录暂时不可用（例如所在磁盘尚未挂载）时，Varia 会把设置
+          # 永久改回默认值；打补丁后只本次会话回退，配置保留用户设置。
+          patch $(find src -name variamain.py -print -quit) < ${./varia-keep-download-dir.patch}
         '';
 
         nativeBuildInputs = with pkgs; [
