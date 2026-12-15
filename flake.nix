@@ -8,6 +8,7 @@
       "https://nix-packages.cachix.org"
       "https://nixos-sheng.cachix.org"
       "https://cache.numtide.com"
+      "https://denial.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -17,6 +18,7 @@
       "nix-packages.cachix.org-1:Mx8MBa+WI8CVVfbGr2MArBvR6ZYkiuoRjmuwMR5nkAk="
       "nixos-sheng.cachix.org-1:sZk2C+LKVnPSRyGGprFft8ZFXUF07Hr/XiQFOyOp+yY="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "denial.cachix.org-1:wd8YTnvPmugFrtdMJWtR1XdVknR3/g2nmBJkT+vAruo="
     ];
   };
 
@@ -28,6 +30,7 @@
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    denial.url = "github:denialwm/denial";
     llm-agents.url = "github:numtide/llm-agents.nix";
     Murkiness4095.url = "git+https://github.com/Murkiness4095/nix-packages";
     disko.url = "github:nix-community/disko/latest";
