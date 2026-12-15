@@ -113,6 +113,13 @@
         ];
       };
 
+      # Varia 启动时若发现下载目录不存在，会把设置永久改回默认值。
+      # 让它的自启单元等 /mnt/data 挂载完成后再启动。
+      systemd.user.services."app-io.github.giantpinkrobots.varia@autostart" = {
+        overrideStrategy = "asDropin";
+        unitConfig.After = [ "mnt-data.mount" ];
+      };
+
       fileSystems."/mnt/Games" = {
         device = "/dev/disk/by-uuid/3C900EF3900EB404";
         fsType = "ntfs";
