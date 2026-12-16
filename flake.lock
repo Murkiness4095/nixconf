@@ -2,7 +2,6 @@
   "nodes": {
     "Murkiness4095": {
       "inputs": {
-        "denial-source": "denial-source",
         "droidloom-source": "droidloom-source",
         "flake-parts": "flake-parts",
         "nixpak": "nixpak",
@@ -11,11 +10,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797075794,
-        "narHash": "sha256-Lxl8hVaRHdfbSNYEXmemkEgE780TEiqZQa2kLCJvPRU=",
+        "lastModified": 1797406910,
+        "narHash": "sha256-mkkV1GmiQgnADA3vkokOYpj1sm1l9YrQZlmy1kks95g=",
         "ref": "refs/heads/main",
-        "rev": "78630c372ca6e7261f4a0be260bc6253cf4662c5",
-        "revCount": 237,
+        "rev": "335352044eced6c04bcdd377d43f302186b2ec68",
+        "revCount": 285,
         "type": "git",
         "url": "https://github.com/Murkiness4095/nix-packages"
       },
@@ -78,16 +77,16 @@
     "denial-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796500761,
-        "narHash": "sha256-Gqr241oVWmUpV1fFsSxOf6ln8T0bNdCLTzO4Ib9ybg4=",
+        "lastModified": 1797289798,
+        "narHash": "sha256-MR6FL7LUF51kgRYCjYl4ZLIBwKN2Ezbp1yZfWgVoT5Y=",
         "owner": "denialwm",
         "repo": "denial",
-        "rev": "8615fcccef33b2f603b5f0a2e181496df3fc515a",
+        "rev": "bff99b71668d78f6d4c0665a8b4d825640a3cf39",
         "type": "github"
       },
       "original": {
         "owner": "denialwm",
-        "ref": "v0.6.14",
+        "ref": "v0.7.3",
         "repo": "denial",
         "type": "github"
       }
@@ -146,6 +145,19 @@
       }
     },
     "droidloom-source": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796399815,
+        "narHash": "sha256-wweJ+E6mxgQ40y1SrF6Xc1mkxka2uqo6e8TRC1iCOY4=",
+        "type": "tarball",
+        "url": "https://github.com/denialwm/droidloom/releases/download/packages/droidloom-source-0.1.0-63.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/denialwm/droidloom/releases/download/packages/droidloom-source-0.1.0-63.tar.gz"
+      }
+    },
+    "droidloom-source_2": {
       "flake": false,
       "locked": {
         "lastModified": 1796399815,
@@ -308,6 +320,51 @@
         "type": "github"
       }
     },
+    "flake-parts_7": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "nixos-sheng",
+          "nix-packages",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_8": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "nixos-sheng",
+          "nix-packages",
+          "nixpak",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "git-hooks": {
       "inputs": {
         "flake-compat": [
@@ -359,6 +416,35 @@
         ],
         "nixpkgs": [
           "Murkiness4095",
+          "nixpak",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794718771,
+        "narHash": "sha256-3edxvSEsSydCs3FH3m0BQswY/84BhJeDdD4JVEVJmNY=",
+        "owner": "hercules-ci",
+        "repo": "hercules-ci-effects",
+        "rev": "eb94ef1ca6da1029c0435cdb09fe269ddb5075cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "hercules-ci-effects",
+        "type": "github"
+      }
+    },
+    "hercules-ci-effects_2": {
+      "inputs": {
+        "flake-parts": [
+          "nixos-sheng",
+          "nix-packages",
+          "nixpak",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixos-sheng",
+          "nix-packages",
           "nixpak",
           "nixpkgs"
         ]
@@ -445,11 +531,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797129247,
-        "narHash": "sha256-ucsVAaU3NytWxd2iTk/WYncsn2NLQMFoiaRHExBxpfg=",
+        "lastModified": 1797396211,
+        "narHash": "sha256-lNOG8TfIO0c9B6ZVQEQxTRC6Hn43Vn8/2xvsC5Rs0+s=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "428ae45b531853753cd09de94523b0691feec3c3",
+        "rev": "c7319fca6cbe97a575506ce4e57cabfb7f89c3ee",
         "type": "github"
       },
       "original": {
@@ -540,19 +626,48 @@
         "type": "github"
       }
     },
+    "nix-packages": {
+      "inputs": {
+        "denial-source": "denial-source",
+        "droidloom-source": "droidloom-source_2",
+        "flake-parts": "flake-parts_7",
+        "nixpak": "nixpak_2",
+        "nixpkgs": [
+          "nixos-sheng",
+          "nixpkgs"
+        ],
+        "steam-aarch64-source": "steam-aarch64-source_2",
+        "treefmt-nix": "treefmt-nix_2"
+      },
+      "locked": {
+        "lastModified": 1797346951,
+        "narHash": "sha256-Xm+keIIZ12x7uxH7rT5C0SipEA8IH2lKOqTc1pw8bR4=",
+        "owner": "Murkiness4095",
+        "repo": "nix-packages",
+        "rev": "edb0f604fc42e3f5a129f410a86432af0796aa70",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Murkiness4095",
+        "repo": "nix-packages",
+        "rev": "edb0f604fc42e3f5a129f410a86432af0796aa70",
+        "type": "github"
+      }
+    },
     "nixos-sheng": {
       "inputs": {
+        "nix-packages": "nix-packages",
         "nixpkgs": "nixpkgs_9",
         "u-boot-efi-internal-src": "u-boot-efi-internal-src",
         "u-boot-efi-src": "u-boot-efi-src",
         "u-boot-src": "u-boot-src"
       },
       "locked": {
-        "lastModified": 1796392167,
-        "narHash": "sha256-atRy+/QEafpwMUGE0BLn90kVxipWZoKa4wRATiFINi0=",
+        "lastModified": 1797406380,
+        "narHash": "sha256-gwLxwMmaNhTHKAo063ta/kJe8/Q88s+bmf+50o+9SU4=",
         "owner": "Murkiness4095",
         "repo": "nixos-sheng",
-        "rev": "cd17a0aab76818b0f54137bdfad9cc8083da7a91",
+        "rev": "1d28a2c9e293abadb8107aebf5c8981bacc5f616",
         "type": "github"
       },
       "original": {
@@ -567,6 +682,31 @@
         "hercules-ci-effects": "hercules-ci-effects",
         "nixpkgs": [
           "Murkiness4095",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796869656,
+        "narHash": "sha256-8NIN+OTm8esnhXzHvvGfOWkzfRNScoUn6eFUZI84v2Q=",
+        "owner": "nixpak",
+        "repo": "nixpak",
+        "rev": "376c73874660103037949f72718a0aa0b66c9eaf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixpak",
+        "repo": "nixpak",
+        "rev": "376c73874660103037949f72718a0aa0b66c9eaf",
+        "type": "github"
+      }
+    },
+    "nixpak_2": {
+      "inputs": {
+        "flake-parts": "flake-parts_8",
+        "hercules-ci-effects": "hercules-ci-effects_2",
+        "nixpkgs": [
+          "nixos-sheng",
+          "nix-packages",
           "nixpkgs"
         ]
       },
@@ -847,11 +987,11 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -933,6 +1073,23 @@
         "type": "github"
       }
     },
+    "steam-aarch64-source_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791213365,
+        "narHash": "sha256-M1JsxFBncYd/Ck3iL/BmdGlFG3aOODhdq3W5Zx2M/wM=",
+        "owner": "kossLAN",
+        "repo": "steam-aarch64-nix",
+        "rev": "4a76a87366a519ca4fa7a5c00a9b419ee367c3cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kossLAN",
+        "repo": "steam-aarch64-nix",
+        "rev": "4a76a87366a519ca4fa7a5c00a9b419ee367c3cd",
+        "type": "github"
+      }
+    },
     "systems": {
       "locked": {
         "lastModified": 1791244623,
@@ -952,6 +1109,28 @@
       "inputs": {
         "nixpkgs": [
           "Murkiness4095",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791885023,
+        "narHash": "sha256-C3alQ2MEt0zVrUSho5NUDo3jmhbff72++bfwoqT9Omo=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "0d6d739a833ba9a9c93034862e4a7b061a062a1c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "treefmt-nix_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixos-sheng",
+          "nix-packages",
           "nixpkgs"
         ]
       },
