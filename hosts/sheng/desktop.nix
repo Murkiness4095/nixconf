@@ -10,6 +10,7 @@
       imports = [
         inputs.umbriel.nixosModules.default
         inputs.Murkiness4095.nixosModules.steam-aarch64
+        inputs.nixos-sheng.nixosModules.denial
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
@@ -57,7 +58,10 @@
         "${selfpkgs.umbriel}/bin/umbriel"
       ];
 
-      # programs.denial.enable = true;
+      # Denial is the default session; its mobile shell is selected by the
+      # nixos-sheng module (DENIAL_SHELL_PROFILE=mobile).
+      programs.denial.enable = true;
+
       # virtualisation.droidloom = {
       #   enable = true;
       #   gapps = true;
