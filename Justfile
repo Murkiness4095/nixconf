@@ -1,4 +1,4 @@
-# NixOS 声明式配置 —— 快捷命令
+# NixOS / nix-darwin 声明式配置 —— 快捷命令
 #
 # 用法：
 #   just default      # 列出全部命令
@@ -50,6 +50,20 @@ diff:
     fi
 
     nvd diff "${gens[-2]}" /run/current-system
+
+# ────────────────────────────── darwin ──────────────────────────────
+
+# 构建并激活 nix-darwin 配置（在 macOS 上运行）
+darwin *args:
+    nh darwin switch . {{ if args == "" { "" } else { "-- " + args } }}
+
+# 仅构建 nix-darwin 配置
+darwin-build *args:
+    nh darwin build . {{ if args == "" { "" } else { "-- " + args } }}
+
+# 在 REPL 中加载 nix-darwin 配置
+darwin-repl:
+    nh darwin repl .
 
 # ────────────────────────────── flake ──────────────────────────────
 
