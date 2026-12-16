@@ -26,6 +26,7 @@
         mypkgs.brave-origin
         mypkgs.helium
         mypkgs.librewolf
+        mypkgs.thorium
 
         # chat
         selfpkgs.aerion
