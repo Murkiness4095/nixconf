@@ -8,7 +8,7 @@
     {
       imports = [
         inputs.umbriel.nixosModules.default
-        inputs.denial.nixosModules.default
+        # inputs.denial.nixosModules.default
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
@@ -29,7 +29,7 @@
         package = selfpkgs.niri;
       };
 
-      programs.denial.enable = true;
+      # programs.denial.enable = true;
 
       # GNOME 的 FileChooser 后端会委托给 Nautilus，而 Nautilus 51 在 niri
       # 下处理 XWayland 客户端（如 Electron 版 Codex）的父窗口时会段错误，
