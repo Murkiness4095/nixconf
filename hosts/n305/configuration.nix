@@ -54,6 +54,7 @@
     # thermald 是 Intel 官方推出的 Linux 热管理工具，能有效平滑频率波动
     services.thermald.enable = true;
     my.sunshine.enable = true;
+    my.sunshine.autoStart = false;
 
     # --- 开启自定义模块 ---
     my.base.user.enable = true;

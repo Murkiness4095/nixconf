@@ -48,6 +48,7 @@
     };
     services.shengSerialConsole.enable = true;
     my.sunshine.enable = true;
+    my.sunshine.autoStart = false;
 
     # --- 开启自定义模块 ---
     my.base.user.enable = true;
