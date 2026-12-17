@@ -113,6 +113,7 @@
 
           [appearance.blur]
           enabled = true
+          client_requests = false
           optimized = true
           passes = 3
           radius = 5
