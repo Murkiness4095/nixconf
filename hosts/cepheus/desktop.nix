@@ -10,27 +10,12 @@
       imports = [
         inputs.nixos-cepheus.nixosModules.denial
 
-        self.nixosModules.greeter
         self.nixosModules.file-manager
         self.nixosModules.fcitx5
-        self.nixosModules.hjem
-        self.nixosModules.gtk
       ];
 
       programs.denial.enable = true;
       hardware.graphics.enable = true;
-
-      programs.noctalia = {
-        enable = true;
-        package = selfpkgs.noctalia;
-
-        systemd = {
-          enable = true;
-          target = "graphical-session.target";
-        };
-
-        recommendedServices.enable = true;
-      };
 
       environment.systemPackages = with pkgs; [
         uwsm

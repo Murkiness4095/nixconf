@@ -1,7 +1,10 @@
+{ ... }:
 {
   flake.nixosModules.cepheus-persistence =
-    { config, user, ... }:
+    { user, ... }:
     {
+      my.preservation.persistPath = "/sysroot-storage";
+
       cepheus.rootfs.tmpfsRoot = {
         enable = true;
         size = "25%";
@@ -9,17 +12,24 @@
         persistSystem = false;
       };
 
-      my.preservation.persistPath = "/sysroot-storage";
+      # Shared SSH and SOPS rules read /persist.
+      fileSystems."/persist" = {
+        device = "/sysroot-storage/persist";
+        fsType = "none";
+        options = [ "bind" ];
+        neededForBoot = true;
+        depends = [ "/sysroot-storage" ];
+      };
 
-      preservation.preserveAt.${config.my.preservation.persistPath} = {
+      preservation.preserveAt."/sysroot-storage" = {
         directories = [
+          # Preserve root's SSH client state, not the entire root home.
           {
             directory = "/root/.ssh";
             mode = "0700";
           }
         ];
 
-        # Shared rules already cover .config, .local/share, .local/state and .ssh.
         users.${user} = {
           directories = [
             "Downloads"
@@ -36,10 +46,12 @@
             ".steam"
             ".wine"
           ];
+
           files = [ ".cache/fuzzel" ];
         };
       };
 
+      # Retain boot diagnostics without unbounded persistent journal growth.
       services.journald.settings.Journal.SystemMaxUse = "256M";
     };
 }
