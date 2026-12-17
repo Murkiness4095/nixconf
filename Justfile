@@ -51,6 +51,43 @@ diff:
 
     nvd diff "${gens[-2]}" /run/current-system
 
+# ────────────────────────────── 远程 ──────────────────────────────
+# 远程目标默认为 root@<host>，可用 TARGET_HOST=root@192.168.1.154 覆盖。
+# 例：just remote-switch n305
+#     TARGET_HOST=root@192.168.1.154 just remote-boot n305
+
+# 本机构建并推送到远程主机，立即切换（switch）
+remote-switch host *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    host="{{host}}"
+    target="${TARGET_HOST:-root@$host}"
+    nixos-rebuild switch --flake ".#$host" --target-host "$target" {{args}}
+
+# 本机构建并推送到远程主机，设为下次启动默认（boot，不切换当前世代）
+remote-boot host *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    host="{{host}}"
+    target="${TARGET_HOST:-root@$host}"
+    nixos-rebuild boot --flake ".#$host" --target-host "$target" {{args}}
+
+# 远程主机构建并立即切换（switch，--build-host 也为远程主机）
+remote-build-switch host *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    host="{{host}}"
+    target="${TARGET_HOST:-root@$host}"
+    nixos-rebuild switch --flake ".#$host" --target-host "$target" --build-host "$target" {{args}}
+
+# 远程主机构建，设为下次启动默认（boot，不切换当前世代）
+remote-build-boot host *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    host="{{host}}"
+    target="${TARGET_HOST:-root@$host}"
+    nixos-rebuild boot --flake ".#$host" --target-host "$target" --build-host "$target" {{args}}
+
 # ────────────────────────────── darwin ──────────────────────────────
 
 # 构建并激活 nix-darwin 配置（在 macOS 上运行）
