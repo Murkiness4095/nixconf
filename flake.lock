@@ -824,11 +824,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797498722,
-        "narHash": "sha256-tfZzx6AiMAhwLaVN1XaYqI2mgwLGhQBo0NRUPc6ZDsE=",
+        "lastModified": 1797520497,
+        "narHash": "sha256-L3i/kfmxmUkh2VkDmi3CRn+ck0eyrJdzw/w+s6w+m9w=",
         "owner": "Murkiness4095",
         "repo": "nixos-cepheus",
-        "rev": "6aea826e5900b2a8717d47908414f485b45047e3",
+        "rev": "b4f1005eb8f46a9dc90cbd9d0fdbf8678e514d4d",
         "type": "github"
       },
       "original": {

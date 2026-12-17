@@ -9,16 +9,6 @@
         enable = true;
         size = "25%";
         persistHome = false;
-        persistSystem = false;
-      };
-
-      # Shared SSH and SOPS rules read /persist.
-      fileSystems."/persist" = {
-        device = "/sysroot-storage/persist";
-        fsType = "none";
-        options = [ "bind" ];
-        neededForBoot = true;
-        depends = [ "/sysroot-storage" ];
       };
 
       preservation.preserveAt."/sysroot-storage" = {
