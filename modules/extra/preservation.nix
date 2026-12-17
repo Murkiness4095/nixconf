@@ -62,10 +62,17 @@
                 }
 
                 ".agents"
+                ".antigravity"
+                ".cc-switch"
+                ".claude"
                 ".codex"
+                ".dimcode"
                 ".omp"
+                ".opencode"
                 ".pi"
               ];
+
+              files = [ ".claude.json" ];
             };
           };
         };
