@@ -37,9 +37,8 @@
         '';
       };
 
-      config.runShell = [
-        ''mkdir -p "$HOME/.config/fish"''
-        ''cp -f ${config.constructFiles.config.path} "$HOME/.config/fish/config.fish"''
+      config.addFlag = [
+        "--init-command=source ${config.constructFiles.config.path}"
       ];
       config.passthru.shellPath = pkgs.fish.passthru.shellPath;
     };
