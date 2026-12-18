@@ -11,6 +11,7 @@
         inputs.umbriel.nixosModules.default
         inputs.Murkiness4095.nixosModules.steam-aarch64
         inputs.nixos-sheng.nixosModules.denial
+        inputs.nixos-sheng.nixosModules.droidloom
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
@@ -62,11 +63,12 @@
       # nixos-sheng module (DENIAL_SHELL_PROFILE=mobile).
       programs.denial.enable = true;
 
-      # virtualisation.droidloom = {
-      #   enable = true;
-      #   gapps = true;
-      #   user = "fall_dust";
-      # };
+      # Android apps in Wayland windows. Google apps (Play Store, Play
+      # services and GSF) must be present before Android first starts.
+      programs.droidloom = {
+        enable = true;
+        gapps = true;
+      };
 
       programs.noctalia = {
         enable = true;
