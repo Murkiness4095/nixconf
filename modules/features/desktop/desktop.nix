@@ -29,7 +29,7 @@
         package = selfpkgs.niri;
       };
 
-      # programs.denial.enable = true;
+      services.gnome.gnome-keyring.enable = false;
 
       # GNOME 的 FileChooser 后端会委托给 Nautilus，而 Nautilus 51 在 niri
       # 下处理 XWayland 客户端（如 Electron 版 Codex）的父窗口时会段错误，
