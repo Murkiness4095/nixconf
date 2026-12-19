@@ -20,7 +20,6 @@
           llm-agents.omp
           llm-agents.opencode
           llm-agents.pi
-          mypkgs.cc-switch
           mypkgs.dimcode
           mypkgs.kephal
           bun
