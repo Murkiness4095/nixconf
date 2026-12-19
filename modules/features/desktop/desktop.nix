@@ -11,8 +11,8 @@
         inputs.umbriel.nixosModules.default
 
         # 上游的 Denial 模块；包由 nix-packages 构建并发布到 cachix。
-        # inputs.Murkiness4095.nixosModules.denial
-        # inputs.Murkiness4095.nixosModules.droidloom
+        inputs.Murkiness4095.nixosModules.denial
+        inputs.Murkiness4095.nixosModules.droidloom
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
@@ -35,18 +35,18 @@
 
       services.gnome.gnome-keyring.enable = false;
 
-      # programs.denial = {
-      #   enable = true;
-      #   package = mypkgs.denial;
-      # };
+      programs.denial = {
+        enable = true;
+        package = mypkgs.denial;
+      };
 
-      # Android 应用运行时；GApps 是独立附加包，由 gapps 开关挂载。
-      # programs.droidloom = {
-      #   enable = true;
-      #   gapps = true;
-      #   package = mypkgs.droidloom;
-      #   user = config.my.base.user.name;
-      # };
+      # Android 应用运行时；gapps 变体已内置 Google apps。
+      programs.droidloom = {
+        enable = true;
+        gapps = true;
+        package = mypkgs.droidloom-gapps;
+        user = config.my.base.user.name;
+      };
 
       # GNOME 的 FileChooser 后端会委托给 Nautilus，而 Nautilus 51 在 niri
       # 下处理 XWayland 客户端（如 Electron 版 Codex）的父窗口时会段错误，
