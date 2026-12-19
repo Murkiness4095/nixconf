@@ -15,11 +15,12 @@
         with pkgs;
         [
           llm-agents.antigravity-cli
-          llm-agents.codex
           llm-agents.claude-code
-          llm-agents.opencode
+          llm-agents.codex
           llm-agents.omp
+          llm-agents.opencode
           llm-agents.pi
+          mypkgs.cc-switch
           mypkgs.dimcode
           mypkgs.kephal
           bun
