@@ -1,9 +1,8 @@
 { inputs, self, ... }:
 {
   flake.nixosModules.desktop-cepheus =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
-      mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in
     {
@@ -11,91 +10,40 @@
         inputs.nixos-cepheus.nixosModules.denial
 
         self.nixosModules.file-manager
-        self.nixosModules.fcitx5
       ];
 
       programs.denial.enable = true;
+
+      # Droidloom（Android 容器）由 nixos-cepheus 的 denial 模块随 Denial 默认启用，
+      # 这里显式写出开关，并选用带 Google Play / GApps 的预编译包。
+      programs.droidloom = {
+        enable = true;
+        gapps = true;
+      };
+
       hardware.graphics.enable = true;
 
+      # 手机上只有触摸屏，tuigreet 之类的文本登录器没法输入。直接把屏幕交给
+      # Denial 的锁屏：它的 mobile shell 自带屏幕键盘，用 PAM 密码解锁后
+      # 就是正常会话。greetd 只负责把会话拉起来并管理 logind 会话。
+      services.greetd = {
+        enable = true;
+        settings = {
+          initial_session = {
+            command = "${config.programs.denial.package}/bin/denial-session --start-locked";
+            user = config.my.base.user.name;
+          };
+          # 注销后再次进入锁屏，而不是回到没有键盘的文本登录界面。
+          default_session = {
+            command = "${config.programs.denial.package}/bin/denial-session --start-locked";
+            user = config.my.base.user.name;
+          };
+        };
+      };
+
       environment.systemPackages = with pkgs; [
-        uwsm
-        xwayland-satellite
-        file-roller
-        loupe
-        papers
         adwaita-icon-theme
-        gnome-themes-extra
-        selfpkgs.fuzzel
-
-        # browser
-        mypkgs.brave-origin
-        mypkgs.librewolf
-
-        # nixpak-apps
-        mypkgs.telegram
-        mypkgs.qq
-        mypkgs.wechat
-
-        # editor
-        selfpkgs.vscode
-
-        # terminal
-        selfpkgs.alacritty
         selfpkgs.kitty
-
-        # media
-        kazumi
-        celluloid # video
-        imv # image
-        ffmpegthumbnailer
-        poppler
-        libopenraw
-        libgsf
-        splayer-next # 开源wyy客户端
-
-        # tools
-        localsend
-        mangohud
-
-        # 剪贴板
-        wl-clipboard
-        cliphist
-
-        # 截图
-        grim
-        slurp
-        mypkgs.shotori
-
-        file-roller # 解压工具
-
-        nwg-look # 设置gtk主题
-
-        # system-pkgs
-        mesa-demos
-        gamescope
-        gparted
-
-        openh264
-        gst_all_1.gst-libav
-        gst_all_1.gst-plugins-bad
-        gst_all_1.gst-plugins-ugly
-
-        brightnessctl
-        power-profiles-daemon
-
-        xdg-desktop-portal
-        xdg-desktop-portal-wlr
-
-        # 解包
-        libarchive
-        squashfsTools
-
-        # archives
-        zip
-        xz
-        zstd
-        unrar
-        unzipNLS
         p7zip
       ];
     };
