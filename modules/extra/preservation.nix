@@ -33,6 +33,8 @@
               "/var/lib"
               "/etc/NetworkManager/system-connections"
               "/etc/nixos"
+              "/etc/droidloom"
+              "/var/cache/droidloom"
             ];
 
             files = [
@@ -63,7 +65,6 @@
 
                 ".agents"
                 ".antigravity"
-                ".cc-switch"
                 ".claude"
                 ".codex"
                 ".dimcode"
