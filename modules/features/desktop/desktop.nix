@@ -1,7 +1,7 @@
 { inputs, self, ... }:
 {
   flake.nixosModules.desktop =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     let
       selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
       mypkgs = inputs.Murkiness4095.packages.${pkgs.stdenv.hostPlatform.system};
@@ -10,9 +10,11 @@
       imports = [
         inputs.umbriel.nixosModules.default
 
-        # 上游的 Denial 模块；包由 nix-packages 构建并发布到 cachix。
+        # Denial 的模块与包来自 nix-packages。
         inputs.Murkiness4095.nixosModules.denial
-        inputs.Murkiness4095.nixosModules.droidloom
+        # Droidloom 的模块与包来自上游；polkit 规则由本仓库共用模块补齐。
+        inputs.droidloom.nixosModules.default
+        self.nixosModules.droidloom-polkit
 
         self.nixosModules.greeter
         self.nixosModules.file-manager
@@ -40,12 +42,10 @@
         package = mypkgs.denial;
       };
 
-      # Android 应用运行时；gapps 变体已内置 Google apps。
+      # Android 应用运行时；gapps 必须在 Android 首次启动前选定。
       programs.droidloom = {
         enable = true;
         gapps = true;
-        package = mypkgs.droidloom-gapps;
-        user = config.my.base.user.name;
       };
 
       # GNOME 的 FileChooser 后端会委托给 Nautilus，而 Nautilus 51 在 niri

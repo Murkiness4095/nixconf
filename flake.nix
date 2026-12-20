@@ -28,6 +28,10 @@
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
     nixos-cepheus.url = "github:Murkiness4095/nixos-cepheus";
+    droidloom = {
+      url = "github:denialwm/droidloom/nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";

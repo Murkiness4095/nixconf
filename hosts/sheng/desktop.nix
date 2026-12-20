@@ -12,6 +12,8 @@
         inputs.Murkiness4095.nixosModules.steam-aarch64
         inputs.nixos-sheng.nixosModules.denial
         inputs.nixos-sheng.nixosModules.droidloom
+        # Droidloom 的用户级 unit 需要启停 droidloomd.service，补上共用 polkit 规则。
+        self.nixosModules.droidloom-polkit
 
         self.nixosModules.greeter
         self.nixosModules.file-manager

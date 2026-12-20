@@ -3,7 +3,6 @@
     "Murkiness4095": {
       "inputs": {
         "denial": "denial",
-        "droidloom-source": "droidloom-source",
         "flake-parts": "flake-parts",
         "nixpak": "nixpak",
         "nixpkgs": "nixpkgs_2",
@@ -11,11 +10,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797664407,
-        "narHash": "sha256-HyJ5rda1HB5OWyh8CnU7hkhqUVvC8uTWi5UlYzHadgo=",
+        "lastModified": 1797782047,
+        "narHash": "sha256-EdCyIFcRzeWJKraiiHLDqB3RIWG0Ccm2spI22vf1C2A=",
         "ref": "refs/heads/main",
-        "rev": "eb5fe825a29eecc9a278d3d40a03b64336cc2a5b",
-        "revCount": 309,
+        "rev": "ef84f72f885c60c5c7e157edd95ce8664e4d8e37",
+        "revCount": 339,
         "type": "git",
         "url": "https://github.com/Murkiness4095/nix-packages"
       },
@@ -56,11 +55,11 @@
     "cepheus-linux": {
       "flake": false,
       "locked": {
-        "lastModified": 1797677695,
-        "narHash": "sha256-vGtWn8dZ4cEofGxDomoYI0xIuhkIAeltSRReP9w8vP0=",
+        "lastModified": 1797702871,
+        "narHash": "sha256-oKBINhFmTusYcE9BYZ0DFZNg58T/6B9G0vvXGC2wGwQ=",
         "owner": "Murkiness4095",
         "repo": "cepheus-linux",
-        "rev": "f4642408146b67407fd6d9774f6d0f51662bbef3",
+        "rev": "8b895285f6465f9a4ba0f51c482693817e2c4f93",
         "type": "github"
       },
       "original": {
@@ -196,17 +195,25 @@
         "type": "github"
       }
     },
-    "droidloom-source": {
-      "flake": false,
+    "droidloom": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1796399815,
-        "narHash": "sha256-wweJ+E6mxgQ40y1SrF6Xc1mkxka2uqo6e8TRC1iCOY4=",
-        "type": "tarball",
-        "url": "https://github.com/denialwm/droidloom/releases/download/packages/droidloom-source-0.1.0-63.tar.gz"
+        "lastModified": 1797500959,
+        "narHash": "sha256-GtJy3hz9p22aiu1NmwVL6tISE9u0EgrStFnI+jaUzMg=",
+        "owner": "denialwm",
+        "repo": "droidloom",
+        "rev": "800191bda6cf4e93cd7737e25ad802fc84cfa7c6",
+        "type": "github"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://github.com/denialwm/droidloom/releases/download/packages/droidloom-source-0.1.0-63.tar.gz"
+        "owner": "denialwm",
+        "ref": "nixos",
+        "repo": "droidloom",
+        "type": "github"
       }
     },
     "flake-compat": {
@@ -456,11 +463,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797655259,
-        "narHash": "sha256-Nx8OzcdCBH1gEsZ5nJCqUO5LR7hmZLZ8HVR5XIjDtmU=",
+        "lastModified": 1797739758,
+        "narHash": "sha256-0ygJ2PC989lwt3gtBCYCCJUcCJihj7ExJPWvkYfYbow=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d79453b2fb3989d22789565bf0b5f07efaa5bbc9",
+        "rev": "2aba2cbf9dbacc21b5bef1b07dc3ac64178449f5",
         "type": "github"
       },
       "original": {
@@ -559,11 +566,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1797677805,
-        "narHash": "sha256-Pe/JYcRpP6K6tzGwxZBuSKbsDqJ02MkyssSSEh/dP9k=",
+        "lastModified": 1797702980,
+        "narHash": "sha256-dUBLZQLISNZZbMUFr7UigraMiEO0imzlv1phFS6wWN4=",
         "owner": "Murkiness4095",
         "repo": "nixos-cepheus",
-        "rev": "b54242ac1fcc245ba1ab95b3918c4da9f8a6d6ae",
+        "rev": "e803c6a70edd86586716f28759e000b164fb947f",
         "type": "github"
       },
       "original": {
@@ -803,11 +810,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796459985,
-        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -913,6 +920,7 @@
       "inputs": {
         "Murkiness4095": "Murkiness4095",
         "disko": "disko",
+        "droidloom": "droidloom",
         "flake-parts": "flake-parts_3",
         "hjem": "hjem",
         "llm-agents": "llm-agents",

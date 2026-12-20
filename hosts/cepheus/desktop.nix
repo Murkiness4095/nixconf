@@ -8,6 +8,8 @@
     {
       imports = [
         inputs.nixos-cepheus.nixosModules.denial
+        # Droidloom 的用户级 unit 需要启停 droidloomd.service，补上共用 polkit 规则。
+        self.nixosModules.droidloom-polkit
 
         self.nixosModules.file-manager
       ];
