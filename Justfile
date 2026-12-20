@@ -112,10 +112,9 @@ darwin-repl:
 
 # ────────────────────────────── flake ──────────────────────────────
 
-# 只更新某个 input：just up nixpkgs
-# 更新全部 flake input（不自动 rebuild）：just up
+# 更新 flake input（不自动 rebuild）：just up [inputs...] [--except x] [-n]，just up -h 看全部用法
 up *args:
-    nix flake update {{ args }}
+    @scripts/flake-update.sh {{ args }}
 
 # 校验 flake 的全部输出与模块求值
 check *args:
