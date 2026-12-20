@@ -17,7 +17,7 @@
       self.nixosModules.cepheus-persistence
       self.nixosModules.sops-nix
 
-      # self.nixosModules.mihomo
+      self.nixosModules.mihomo
     ];
 
     boot.loader.systemd-boot.configurationLimit = 10;
