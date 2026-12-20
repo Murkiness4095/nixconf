@@ -3,6 +3,7 @@ keys:
   - &host_asus age1uettps7ssasu0ttde2kutgnenp8600t358kqj8w5ly6x22lrsfqss5pwxw
   - &host_n305 age1zrj2ed5pkyuyfdqrnyj3mxy7sw7shrkz2pcz9sndeyvve8zdesdqpgx3zf
   - &host_sheng age1p0zycjg8z6pj4zx4t084fmj3m97xcnfzpc3z86t888h2673gnq6qx6z6qj
+  - &host_cepheus age1za78erryt7dgmgcdfm64zt6yrucz4mdmdp5p2euzxeqpuay7eudqwr5a37
 
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|json)$
@@ -12,3 +13,4 @@ creation_rules:
           - *host_asus
           - *host_n305
           - *host_sheng
+          - *host_cepheus
