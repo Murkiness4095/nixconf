@@ -32,7 +32,6 @@
               "/var/log"
               "/var/lib"
               "/etc/NetworkManager/system-connections"
-              "/etc/nixos"
               "/etc/droidloom"
               "/var/cache/droidloom"
             ];

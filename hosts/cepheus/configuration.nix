@@ -12,6 +12,8 @@
     imports = [
       self.nixosModules.base
       self.nixosModules.desktop-cepheus
+      self.nixosModules.pipewire
+      self.nixosModules.zram
 
       self.nixosModules.preservation
       self.nixosModules.cepheus-persistence

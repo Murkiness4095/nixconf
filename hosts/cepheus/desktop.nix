@@ -45,6 +45,8 @@
 
       environment.systemPackages = with pkgs; [
         adwaita-icon-theme
+        epiphany
+        kdePackages.angelfish
         selfpkgs.kitty
         p7zip
       ];

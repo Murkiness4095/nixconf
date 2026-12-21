@@ -25,7 +25,6 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
     nixos-cepheus.url = "github:Murkiness4095/nixos-cepheus";
     droidloom = {
@@ -50,7 +49,7 @@
     };
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

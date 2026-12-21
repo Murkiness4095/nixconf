@@ -33,6 +33,7 @@
         mypkgs.vesktop # 内置 Vencord 的 Discord 替代客户端
         mypkgs.nheko # Desktop client for the Matrix protocol
         mypkgs.telegram
+        mypkgs.sereingram
         mypkgs.dingtalk
         mypkgs.feishu
         mypkgs.qq

@@ -18,7 +18,6 @@
         self.nixosModules.greeter
         self.nixosModules.file-manager
         self.nixosModules.fcitx5
-        self.nixosModules.hjem
         self.nixosModules.gtk
       ];
 

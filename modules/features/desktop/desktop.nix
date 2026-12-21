@@ -22,7 +22,7 @@
         self.nixosModules.fcitx5
         # self.nixosModules.ibus
         self.nixosModules.desktop-pkgs
-        self.nixosModules.hjem
+        # self.nixosModules.hjem
         self.nixosModules.gtk
         self.nixosModules.gaming
 
@@ -38,7 +38,7 @@
       services.gnome.gnome-keyring.enable = false;
 
       programs.denial = {
-        enable = true;
+        enable = false;
         package = mypkgs.denial;
       };
 
