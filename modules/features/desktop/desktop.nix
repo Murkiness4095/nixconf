@@ -14,6 +14,7 @@
         inputs.Murkiness4095.nixosModules.denial
         # Droidloom 的模块与包来自上游；polkit 规则由本仓库共用模块补齐。
         inputs.droidloom.nixosModules.default
+        self.nixosModules.droidloom-autostart
         self.nixosModules.droidloom-polkit
 
         self.nixosModules.greeter
