@@ -8,6 +8,7 @@
     {
       imports = [
         inputs.nixos-cepheus.nixosModules.denial
+        self.nixosModules.droidloom-autostart
         # Droidloom 的用户级 unit 需要启停 droidloomd.service，补上共用 polkit 规则。
         self.nixosModules.droidloom-polkit
 
@@ -45,9 +46,9 @@
 
       environment.systemPackages = with pkgs; [
         adwaita-icon-theme
-        epiphany
-        kdePackages.angelfish
+        inputs.nixos-cepheus.packages.aarch64-linux.denial-mobile-apps
         selfpkgs.kitty
+        noto-fonts-color-emoji
         p7zip
       ];
     };

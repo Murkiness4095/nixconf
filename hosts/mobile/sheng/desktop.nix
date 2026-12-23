@@ -94,6 +94,7 @@
         adwaita-icon-theme
         gnome-themes-extra
         selfpkgs.fuzzel
+        inputs.nixos-sheng.packages.aarch64-linux.denial-apps
 
         # browser
         mypkgs.brave-origin
