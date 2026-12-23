@@ -80,6 +80,8 @@
         wifi.powersave = false;
       };
 
+      programs.droidloom.autostart = false;
+
       networking.firewall = {
         enable = false;
         allowedTCPPorts = [ ];
