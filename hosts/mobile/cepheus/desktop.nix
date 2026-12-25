@@ -47,6 +47,7 @@
       environment.systemPackages = with pkgs; [
         adwaita-icon-theme
         inputs.nixos-cepheus.packages.aarch64-linux.denial-mobile-apps
+        kdePackages.angelfish
         selfpkgs.kitty
         noto-fonts-color-emoji
         p7zip
