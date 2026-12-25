@@ -22,7 +22,7 @@
       self.nixosModules.mihomo
     ];
 
-    boot.loader.systemd-boot.configurationLimit = 10;
+    boot.loader.systemd-boot.configurationLimit = 5;
 
     networking.hostName = "cepheus";
     networking.networkmanager = {
