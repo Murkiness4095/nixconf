@@ -27,6 +27,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixos-sheng.url = "github:Murkiness4095/nixos-sheng";
     nixos-cepheus.url = "github:Murkiness4095/nixos-cepheus";
+    nixos-cepheus-stable.url = "github:Murkiness4095/nixos-cepheus/662249293613902533a2ac754010295c81956f71";
     droidloom = {
       url = "github:denialwm/droidloom/nixos";
       inputs.nixpkgs.follows = "nixpkgs";
